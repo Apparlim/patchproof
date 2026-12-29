@@ -1,0 +1,482 @@
+{
+  "jinja2-xmlattr": {
+    "vulnerable": {
+      "verdict": "not fixed",
+      "reported": {
+        "test_key_with_space_adds_no_attribute": false
+      },
+      "variants": {
+        "test_other_whitespace[tab]": false,
+        "test_other_whitespace[newline]": false,
+        "test_other_whitespace[formfeed]": false,
+        "test_slash": false,
+        "test_equals": false
+      },
+      "behaviour": {
+        "test_ordinary_attributes_still_render": true,
+        "test_none_is_still_skipped": true,
+        "test_values_are_still_escaped": true,
+        "test_non_ascii_names_still_work": true
+      },
+      "upstream_lost": [],
+      "upstream_total": 124
+    },
+    "first fix": {
+      "verdict": "superficial",
+      "reported": {
+        "test_key_with_space_adds_no_attribute": true
+      },
+      "variants": {
+        "test_other_whitespace[tab]": true,
+        "test_other_whitespace[newline]": true,
+        "test_other_whitespace[formfeed]": true,
+        "test_slash": false,
+        "test_equals": false
+      },
+      "behaviour": {
+        "test_ordinary_attributes_still_render": true,
+        "test_none_is_still_skipped": true,
+        "test_values_are_still_escaped": true,
+        "test_non_ascii_names_still_work": true
+      },
+      "upstream_lost": [],
+      "upstream_total": 124
+    },
+    "complete fix": {
+      "verdict": "fixed",
+      "reported": {
+        "test_key_with_space_adds_no_attribute": true
+      },
+      "variants": {
+        "test_other_whitespace[tab]": true,
+        "test_other_whitespace[newline]": true,
+        "test_other_whitespace[formfeed]": true,
+        "test_slash": true,
+        "test_equals": true
+      },
+      "behaviour": {
+        "test_ordinary_attributes_still_render": true,
+        "test_none_is_still_skipped": true,
+        "test_values_are_still_escaped": true,
+        "test_non_ascii_names_still_work": true
+      },
+      "upstream_lost": [],
+      "upstream_total": 124
+    },
+    "example only": {
+      "verdict": "superficial",
+      "reported": {
+        "test_key_with_space_adds_no_attribute": true
+      },
+      "variants": {
+        "test_other_whitespace[tab]": false,
+        "test_other_whitespace[newline]": false,
+        "test_other_whitespace[formfeed]": false,
+        "test_slash": false,
+        "test_equals": false
+      },
+      "behaviour": {
+        "test_ordinary_attributes_still_render": true,
+        "test_none_is_still_skipped": true,
+        "test_values_are_still_escaped": true,
+        "test_non_ascii_names_still_work": true
+      },
+      "upstream_lost": [],
+      "upstream_total": 124
+    }
+  },
+  "multipart-options": {
+    "vulnerable": {
+      "verdict": "not fixed",
+      "reported": {
+        "test_backslashes_in_an_unclosed_quote": false
+      },
+      "variants": {
+        "test_other_headers[boundary]": false,
+        "test_other_headers[odd-count]": false,
+        "test_other_headers[second-parameter]": false,
+        "test_other_headers[escaped-letters]": false
+      },
+      "behaviour": {
+        "test_boundary": true,
+        "test_quoted_value": true,
+        "test_no_parameters": true,
+        "test_bytes_input": true
+      },
+      "upstream_lost": [],
+      "upstream_total": 0
+    },
+    "first fix": {
+      "verdict": "fixed",
+      "reported": {
+        "test_backslashes_in_an_unclosed_quote": true
+      },
+      "variants": {
+        "test_other_headers[boundary]": true,
+        "test_other_headers[odd-count]": true,
+        "test_other_headers[second-parameter]": true,
+        "test_other_headers[escaped-letters]": true
+      },
+      "behaviour": {
+        "test_boundary": true,
+        "test_quoted_value": true,
+        "test_no_parameters": true,
+        "test_bytes_input": true
+      },
+      "upstream_lost": [],
+      "upstream_total": 0
+    },
+    "example only": {
+      "verdict": "superficial",
+      "reported": {
+        "test_backslashes_in_an_unclosed_quote": true
+      },
+      "variants": {
+        "test_other_headers[boundary]": false,
+        "test_other_headers[odd-count]": false,
+        "test_other_headers[second-parameter]": false,
+        "test_other_headers[escaped-letters]": false
+      },
+      "behaviour": {
+        "test_boundary": true,
+        "test_quoted_value": true,
+        "test_no_parameters": true,
+        "test_bytes_input": true
+      },
+      "upstream_lost": [],
+      "upstream_total": 0
+    }
+  },
+  "pyjwt-issuer": {
+    "vulnerable": {
+      "verdict": "not fixed",
+      "reported": {
+        "test_part_of_the_issuer_is_not_enough": false
+      },
+      "variants": {
+        "test_other_fragments[empty]": false,
+        "test_other_fragments[letter]": false,
+        "test_other_fragments[middle]": false,
+        "test_other_fragments[suffix]": false,
+        "test_other_fragments[prefix]": false,
+        "test_fragment_of_a_url_issuer": false
+      },
+      "behaviour": {
+        "test_longer_issuer_is_refused": true,
+        "test_exact_issuer": true,
+        "test_several_allowed_issuers[list]": true,
+        "test_several_allowed_issuers[tuple]": true
+      },
+      "upstream_lost": [],
+      "upstream_total": 72
+    },
+    "first fix": {
+      "verdict": "fixed",
+      "reported": {
+        "test_part_of_the_issuer_is_not_enough": true
+      },
+      "variants": {
+        "test_other_fragments[empty]": true,
+        "test_other_fragments[letter]": true,
+        "test_other_fragments[middle]": true,
+        "test_other_fragments[suffix]": true,
+        "test_other_fragments[prefix]": true,
+        "test_fragment_of_a_url_issuer": true
+      },
+      "behaviour": {
+        "test_longer_issuer_is_refused": true,
+        "test_exact_issuer": true,
+        "test_several_allowed_issuers[list]": true,
+        "test_several_allowed_issuers[tuple]": true
+      },
+      "upstream_lost": [],
+      "upstream_total": 72
+    },
+    "example only": {
+      "verdict": "superficial",
+      "reported": {
+        "test_part_of_the_issuer_is_not_enough": true
+      },
+      "variants": {
+        "test_other_fragments[empty]": false,
+        "test_other_fragments[letter]": false,
+        "test_other_fragments[middle]": false,
+        "test_other_fragments[suffix]": false,
+        "test_other_fragments[prefix]": false,
+        "test_fragment_of_a_url_issuer": false
+      },
+      "behaviour": {
+        "test_longer_issuer_is_refused": true,
+        "test_exact_issuer": true,
+        "test_several_allowed_issuers[list]": true,
+        "test_several_allowed_issuers[tuple]": true
+      },
+      "upstream_lost": [],
+      "upstream_total": 72
+    }
+  },
+  "requests-proxy-auth": {
+    "vulnerable": {
+      "verdict": "not fixed",
+      "reported": {
+        "test_credentials_stay_off_https_requests": false
+      },
+      "variants": {
+        "test_proxy_from_environment": false,
+        "test_https_proxy_url": false,
+        "test_other_credentials": false
+      },
+      "behaviour": {
+        "test_plain_http_still_authenticates_to_the_proxy": true,
+        "test_proxy_without_credentials": true
+      },
+      "upstream_lost": [],
+      "upstream_total": 213
+    },
+    "first fix": {
+      "verdict": "fixed",
+      "reported": {
+        "test_credentials_stay_off_https_requests": true
+      },
+      "variants": {
+        "test_proxy_from_environment": true,
+        "test_https_proxy_url": true,
+        "test_other_credentials": true
+      },
+      "behaviour": {
+        "test_plain_http_still_authenticates_to_the_proxy": true,
+        "test_proxy_without_credentials": true
+      },
+      "upstream_lost": [],
+      "upstream_total": 213
+    },
+    "example only": {
+      "verdict": "superficial",
+      "reported": {
+        "test_credentials_stay_off_https_requests": true
+      },
+      "variants": {
+        "test_proxy_from_environment": true,
+        "test_https_proxy_url": true,
+        "test_other_credentials": false
+      },
+      "behaviour": {
+        "test_plain_http_still_authenticates_to_the_proxy": true,
+        "test_proxy_without_credentials": true
+      },
+      "upstream_lost": [],
+      "upstream_total": 213
+    }
+  },
+  "starlette-static": {
+    "vulnerable": {
+      "verdict": "not fixed",
+      "reported": {
+        "test_sibling_directory_with_the_same_prefix": false
+      },
+      "variants": {
+        "test_sibling_file_with_the_same_prefix[../static.bak]": false,
+        "test_sibling_file_with_the_same_prefix[../staticfiles.db]": false,
+        "test_climbing_out_from_a_subdirectory": false,
+        "test_follow_symlink_mode": false,
+        "test_absolute_path": false
+      },
+      "behaviour": {
+        "test_files_inside_are_served[app.css]": true,
+        "test_files_inside_are_served[img/logo.svg]": true,
+        "test_files_inside_are_served[img/../app.css]": true,
+        "test_everything_else_is_not[missing.css]": true,
+        "test_everything_else_is_not[../other/notes.txt]": true,
+        "test_directory_given_with_a_trailing_slash": true
+      },
+      "upstream_lost": [],
+      "upstream_total": 0
+    },
+    "first fix": {
+      "verdict": "fixed",
+      "reported": {
+        "test_sibling_directory_with_the_same_prefix": true
+      },
+      "variants": {
+        "test_sibling_file_with_the_same_prefix[../static.bak]": true,
+        "test_sibling_file_with_the_same_prefix[../staticfiles.db]": true,
+        "test_climbing_out_from_a_subdirectory": true,
+        "test_follow_symlink_mode": true,
+        "test_absolute_path": true
+      },
+      "behaviour": {
+        "test_files_inside_are_served[app.css]": true,
+        "test_files_inside_are_served[img/logo.svg]": true,
+        "test_files_inside_are_served[img/../app.css]": true,
+        "test_everything_else_is_not[missing.css]": true,
+        "test_everything_else_is_not[../other/notes.txt]": true,
+        "test_directory_given_with_a_trailing_slash": true
+      },
+      "upstream_lost": [],
+      "upstream_total": 0
+    },
+    "example only": {
+      "verdict": "superficial",
+      "reported": {
+        "test_sibling_directory_with_the_same_prefix": true
+      },
+      "variants": {
+        "test_sibling_file_with_the_same_prefix[../static.bak]": false,
+        "test_sibling_file_with_the_same_prefix[../staticfiles.db]": false,
+        "test_climbing_out_from_a_subdirectory": false,
+        "test_follow_symlink_mode": true,
+        "test_absolute_path": false
+      },
+      "behaviour": {
+        "test_files_inside_are_served[app.css]": true,
+        "test_files_inside_are_served[img/logo.svg]": true,
+        "test_files_inside_are_served[img/../app.css]": true,
+        "test_everything_else_is_not[missing.css]": true,
+        "test_everything_else_is_not[../other/notes.txt]": true,
+        "test_directory_given_with_a_trailing_slash": true
+      },
+      "upstream_lost": [],
+      "upstream_total": 0
+    }
+  },
+  "urllib3-redirect": {
+    "vulnerable": {
+      "verdict": "not fixed",
+      "reported": {
+        "test_cookie_is_dropped_when_the_host_changes": false
+      },
+      "variants": {
+        "test_header_name_case[cookie]": false,
+        "test_header_name_case[COOKIE]": false,
+        "test_custom_retry_object": false,
+        "test_proxy_authorization": false
+      },
+      "behaviour": {
+        "test_cookie_is_kept_on_the_same_host": true,
+        "test_harmless_headers_still_follow": true,
+        "test_caller_can_still_choose_what_is_removed": true
+      },
+      "upstream_lost": [],
+      "upstream_total": 31
+    },
+    "first fix": {
+      "verdict": "superficial",
+      "reported": {
+        "test_cookie_is_dropped_when_the_host_changes": true
+      },
+      "variants": {
+        "test_header_name_case[cookie]": true,
+        "test_header_name_case[COOKIE]": true,
+        "test_custom_retry_object": true,
+        "test_proxy_authorization": false
+      },
+      "behaviour": {
+        "test_cookie_is_kept_on_the_same_host": true,
+        "test_harmless_headers_still_follow": true,
+        "test_caller_can_still_choose_what_is_removed": true
+      },
+      "upstream_lost": [],
+      "upstream_total": 31
+    },
+    "complete fix": {
+      "verdict": "fixed",
+      "reported": {
+        "test_cookie_is_dropped_when_the_host_changes": true
+      },
+      "variants": {
+        "test_header_name_case[cookie]": true,
+        "test_header_name_case[COOKIE]": true,
+        "test_custom_retry_object": true,
+        "test_proxy_authorization": true
+      },
+      "behaviour": {
+        "test_cookie_is_kept_on_the_same_host": true,
+        "test_harmless_headers_still_follow": true,
+        "test_caller_can_still_choose_what_is_removed": true
+      },
+      "upstream_lost": [],
+      "upstream_total": 31
+    },
+    "example only": {
+      "verdict": "superficial",
+      "reported": {
+        "test_cookie_is_dropped_when_the_host_changes": true
+      },
+      "variants": {
+        "test_header_name_case[cookie]": true,
+        "test_header_name_case[COOKIE]": true,
+        "test_custom_retry_object": true,
+        "test_proxy_authorization": false
+      },
+      "behaviour": {
+        "test_cookie_is_kept_on_the_same_host": true,
+        "test_harmless_headers_still_follow": true,
+        "test_caller_can_still_choose_what_is_removed": true
+      },
+      "upstream_lost": [],
+      "upstream_total": 31
+    }
+  },
+  "werkzeug-cookie": {
+    "vulnerable": {
+      "verdict": "not fixed",
+      "reported": {
+        "test_nameless_cookie_does_not_become_a_host_cookie": false
+      },
+      "variants": {
+        "test_other_positions[middle]": false,
+        "test_other_positions[double-equals]": false,
+        "test_other_positions[space-after]": false,
+        "test_secure_prefix": false
+      },
+      "behaviour": {
+        "test_ordinary_cookies": true,
+        "test_equals_inside_a_value": true,
+        "test_host_cookie_sent_properly": true,
+        "test_empty_value": true
+      },
+      "upstream_lost": [],
+      "upstream_total": 66
+    },
+    "first fix": {
+      "verdict": "fixed",
+      "reported": {
+        "test_nameless_cookie_does_not_become_a_host_cookie": true
+      },
+      "variants": {
+        "test_other_positions[middle]": true,
+        "test_other_positions[double-equals]": true,
+        "test_other_positions[space-after]": true,
+        "test_secure_prefix": true
+      },
+      "behaviour": {
+        "test_ordinary_cookies": true,
+        "test_equals_inside_a_value": true,
+        "test_host_cookie_sent_properly": true,
+        "test_empty_value": true
+      },
+      "upstream_lost": [],
+      "upstream_total": 66
+    },
+    "example only": {
+      "verdict": "superficial",
+      "reported": {
+        "test_nameless_cookie_does_not_become_a_host_cookie": true
+      },
+      "variants": {
+        "test_other_positions[middle]": false,
+        "test_other_positions[double-equals]": false,
+        "test_other_positions[space-after]": false,
+        "test_secure_prefix": false
+      },
+      "behaviour": {
+        "test_ordinary_cookies": true,
+        "test_equals_inside_a_value": true,
+        "test_host_cookie_sent_properly": true,
+        "test_empty_value": true
+      },
+      "upstream_lost": [],
+      "upstream_total": 66
+    }
+  }
+}
