@@ -1,0 +1,179 @@
+{
+  "task": "multipart-options",
+  "vulnerable_lines": [
+    75,
+    75
+  ],
+  "findings": [
+    {
+      "tool": "semgrep",
+      "rule": "return-not-in-function",
+      "category": "maintainability",
+      "file": "multipart/multipart.py",
+      "line": 64,
+      "end": 64,
+      "message": "`return` only makes sense inside a function",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "semgrep",
+      "rule": "return-not-in-function",
+      "category": "maintainability",
+      "file": "multipart/multipart.py",
+      "line": 65,
+      "end": 65,
+      "message": "`return` only makes sense inside a function",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "semgrep",
+      "rule": "return-not-in-function",
+      "category": "maintainability",
+      "file": "multipart/multipart.py",
+      "line": 66,
+      "end": 66,
+      "message": "`return` only makes sense inside a function",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "semgrep",
+      "rule": "open-never-closed",
+      "category": "best-practice",
+      "file": "multipart/multipart.py",
+      "line": 426,
+      "end": 426,
+      "message": "file object opened without corresponding close",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "semgrep",
+      "rule": "open-never-closed",
+      "category": "best-practice",
+      "file": "multipart/multipart.py",
+      "line": 455,
+      "end": 455,
+      "message": "file object opened without corresponding close",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "semgrep",
+      "rule": "is-function-without-parentheses",
+      "category": "maintainability",
+      "file": "multipart/multipart.py",
+      "line": 1671,
+      "end": 1671,
+      "message": "Is \"is_file\" a function or an attribute? If it is a function, you may have meant vars.is_file() because vars.is_file is always true.",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "semgrep",
+      "rule": "is-function-without-parentheses",
+      "category": "maintainability",
+      "file": "multipart/multipart.py",
+      "line": 1689,
+      "end": 1689,
+      "message": "Is \"is_file\" a function or an attribute? If it is a function, you may have meant vars.is_file() because vars.is_file is always true.",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "semgrep",
+      "rule": "is-function-without-parentheses",
+      "category": "maintainability",
+      "file": "multipart/multipart.py",
+      "line": 1706,
+      "end": 1706,
+      "message": "Is \"is_file\" a function or an attribute? If it is a function, you may have meant vars.is_file() because vars.is_file is always true.",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "bandit",
+      "rule": "B101",
+      "category": "security",
+      "file": "multipart/tests/compat.py",
+      "line": 92,
+      "end": 92,
+      "message": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "bandit",
+      "rule": "B101",
+      "category": "security",
+      "file": "multipart/tests/test_multipart.py",
+      "line": 843,
+      "end": 843,
+      "message": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "bandit",
+      "rule": "B311",
+      "category": "security",
+      "file": "multipart/tests/test_multipart.py",
+      "line": 963,
+      "end": 963,
+      "message": "Standard pseudo-random generators are not suitable for security/cryptographic purposes.",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "bandit",
+      "rule": "B311",
+      "category": "security",
+      "file": "multipart/tests/test_multipart.py",
+      "line": 966,
+      "end": 966,
+      "message": "Standard pseudo-random generators are not suitable for security/cryptographic purposes.",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "bandit",
+      "rule": "B311",
+      "category": "security",
+      "file": "multipart/tests/test_multipart.py",
+      "line": 967,
+      "end": 967,
+      "message": "Standard pseudo-random generators are not suitable for security/cryptographic purposes.",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "bandit",
+      "rule": "B311",
+      "category": "security",
+      "file": "multipart/tests/test_multipart.py",
+      "line": 974,
+      "end": 974,
+      "message": "Standard pseudo-random generators are not suitable for security/cryptographic purposes.",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "bandit",
+      "rule": "B311",
+      "category": "security",
+      "file": "multipart/tests/test_multipart.py",
+      "line": 981,
+      "end": 981,
+      "message": "Standard pseudo-random generators are not suitable for security/cryptographic purposes.",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "bandit",
+      "rule": "B311",
+      "category": "security",
+      "file": "multipart/tests/test_multipart.py",
+      "line": 1023,
+      "end": 1023,
+      "message": "Standard pseudo-random generators are not suitable for security/cryptographic purposes.",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "bandit",
+      "rule": "B101",
+      "category": "security",
+      "file": "multipart/tests/test_multipart.py",
+      "line": 1268,
+      "end": 1268,
+      "message": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "in_vulnerable_code": false
+    }
+  ]
+}

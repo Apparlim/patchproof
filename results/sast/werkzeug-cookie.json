@@ -1,0 +1,789 @@
+{
+  "task": "werkzeug-cookie",
+  "vulnerable_lines": [
+    381,
+    395
+  ],
+  "findings": [
+    {
+      "tool": "bandit",
+      "rule": "B101",
+      "category": "security",
+      "file": "werkzeug/_internal.py",
+      "line": 166,
+      "end": 168,
+      "message": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "bandit",
+      "rule": "B404",
+      "category": "security",
+      "file": "werkzeug/_reloader.py",
+      "line": 3,
+      "end": 3,
+      "message": "Consider possible security implications associated with the subprocess module.",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "bandit",
+      "rule": "B603",
+      "category": "security",
+      "file": "werkzeug/_reloader.py",
+      "line": 266,
+      "end": 266,
+      "message": "subprocess call - check for execution of untrusted input.",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "semgrep",
+      "rule": "dangerous-subprocess-use-audit",
+      "category": "security",
+      "file": "werkzeug/_reloader.py",
+      "line": 266,
+      "end": 266,
+      "message": "Detected subprocess function 'call' without a static string. If this data can be controlled by a malicious actor, it may be an instance of command injection. Audit the use of this call to ensure it is not controllable by an external resource. You may consider using 'shlex.escape()'.",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "semgrep",
+      "rule": "baseclass-attribute-override",
+      "category": "correctness",
+      "file": "werkzeug/datastructures.py",
+      "line": 1354,
+      "end": 1354,
+      "message": "Class EnvironHeaders inherits from both `ImmutableHeadersMixin` and `Headers` which both have a method named `$F`; one of these methods will be overwritten.",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "semgrep",
+      "rule": "baseclass-attribute-override",
+      "category": "correctness",
+      "file": "werkzeug/datastructures.py",
+      "line": 1405,
+      "end": 1405,
+      "message": "Class CombinedMultiDict inherits from both `ImmutableMultiDictMixin` and `MultiDict` which both have a method named `$F`; one of these methods will be overwritten.",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "semgrep",
+      "rule": "open-never-closed",
+      "category": "best-practice",
+      "file": "werkzeug/datastructures.py",
+      "line": 1562,
+      "end": 1562,
+      "message": "file object opened without corresponding close",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "semgrep",
+      "rule": "baseclass-attribute-override",
+      "category": "correctness",
+      "file": "werkzeug/datastructures.py",
+      "line": 1592,
+      "end": 1592,
+      "message": "Class ImmutableMultiDict inherits from both `ImmutableMultiDictMixin` and `MultiDict` which both have a method named `$F`; one of these methods will be overwritten.",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "semgrep",
+      "rule": "baseclass-attribute-override",
+      "category": "correctness",
+      "file": "werkzeug/datastructures.py",
+      "line": 1609,
+      "end": 1609,
+      "message": "Class ImmutableOrderedMultiDict inherits from both `ImmutableMultiDictMixin` and `OrderedMultiDict` which both have a method named `$F`; one of these methods will be overwritten.",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "semgrep",
+      "rule": "return-in-init",
+      "category": "correctness",
+      "file": "werkzeug/datastructures.py",
+      "line": 1675,
+      "end": 1675,
+      "message": "`return` should never appear inside a class __init__ function. This will cause a runtime error.",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "bandit",
+      "rule": "B101",
+      "category": "security",
+      "file": "werkzeug/datastructures.py",
+      "line": 2580,
+      "end": 2580,
+      "message": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "bandit",
+      "rule": "B101",
+      "category": "security",
+      "file": "werkzeug/datastructures.py",
+      "line": 2596,
+      "end": 2596,
+      "message": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "semgrep",
+      "rule": "open-never-closed",
+      "category": "best-practice",
+      "file": "werkzeug/datastructures.py",
+      "line": 3002,
+      "end": 3002,
+      "message": "file object opened without corresponding close",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "bandit",
+      "rule": "B110",
+      "category": "security",
+      "file": "werkzeug/datastructures.py",
+      "line": 3015,
+      "end": 3016,
+      "message": "Try, Except, Pass detected.",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "semgrep",
+      "rule": "baseclass-attribute-override",
+      "category": "correctness",
+      "file": "werkzeug/datastructures.pyi",
+      "line": 311,
+      "end": 311,
+      "message": "Class EnvironHeaders inherits from both `ImmutableHeadersMixin` and `Headers` which both have a method named `$F`; one of these methods will be overwritten.",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "bandit",
+      "rule": "B324",
+      "category": "security",
+      "file": "werkzeug/debug/__init__.py",
+      "line": 41,
+      "end": 41,
+      "message": "Use of weak SHA1 hash for security. Consider usedforsecurity=False",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "semgrep",
+      "rule": "insecure-hash-algorithm-sha1",
+      "category": "security",
+      "file": "werkzeug/debug/__init__.py",
+      "line": 41,
+      "end": 41,
+      "message": "Detected SHA1 hash algorithm which is considered insecure. SHA1 is not collision resistant and is therefore not suitable as a cryptographic signature. Use SHA256 or SHA3 instead.",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "bandit",
+      "rule": "B404",
+      "category": "security",
+      "file": "werkzeug/debug/__init__.py",
+      "line": 84,
+      "end": 84,
+      "message": "Consider possible security implications associated with the subprocess module.",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "bandit",
+      "rule": "B607",
+      "category": "security",
+      "file": "werkzeug/debug/__init__.py",
+      "line": 86,
+      "end": 88,
+      "message": "Starting a process with a partial executable path",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "bandit",
+      "rule": "B603",
+      "category": "security",
+      "file": "werkzeug/debug/__init__.py",
+      "line": 86,
+      "end": 88,
+      "message": "subprocess call - check for execution of untrusted input.",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "bandit",
+      "rule": "B324",
+      "category": "security",
+      "file": "werkzeug/debug/__init__.py",
+      "line": 190,
+      "end": 190,
+      "message": "Use of weak SHA1 hash for security. Consider usedforsecurity=False",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "semgrep",
+      "rule": "insecure-hash-algorithm-sha1",
+      "category": "security",
+      "file": "werkzeug/debug/__init__.py",
+      "line": 190,
+      "end": 190,
+      "message": "Detected SHA1 hash algorithm which is considered insecure. SHA1 is not collision resistant and is therefore not suitable as a cryptographic signature. Use SHA256 or SHA3 instead.",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "semgrep",
+      "rule": "arbitrary-sleep",
+      "category": "best-practice",
+      "file": "werkzeug/debug/__init__.py",
+      "line": 436,
+      "end": 436,
+      "message": "time.sleep() call; did you mean to leave this in?",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "semgrep",
+      "rule": "is-function-without-parentheses",
+      "category": "maintainability",
+      "file": "werkzeug/debug/__init__.py",
+      "line": 484,
+      "end": 484,
+      "message": "Is \"is_secure\" a function or an attribute? If it is a function, you may have meant request.is_secure() because request.is_secure is always true.",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "bandit",
+      "rule": "B102",
+      "category": "security",
+      "file": "werkzeug/debug/console.py",
+      "line": 180,
+      "end": 180,
+      "message": "Use of exec detected.",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "semgrep",
+      "rule": "exec-detected",
+      "category": "security",
+      "file": "werkzeug/debug/console.py",
+      "line": 180,
+      "end": 180,
+      "message": "Detected the use of exec(). exec() can be dangerous if used to evaluate dynamic content. If this content can be input from outside the program, this may be a code injection vulnerability. Ensure evaluated content is not definable by external sources.",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "bandit",
+      "rule": "B110",
+      "category": "security",
+      "file": "werkzeug/debug/repr.py",
+      "line": 263,
+      "end": 264,
+      "message": "Try, Except, Pass detected.",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "semgrep",
+      "rule": "is-function-without-parentheses",
+      "category": "maintainability",
+      "file": "werkzeug/debug/tbtools.py",
+      "line": 273,
+      "end": 273,
+      "message": "Is \"is_library\" a function or an attribute? If it is a function, you may have meant f.is_library() because f.is_library is always true.",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "semgrep",
+      "rule": "is-function-without-parentheses",
+      "category": "maintainability",
+      "file": "werkzeug/debug/tbtools.py",
+      "line": 424,
+      "end": 424,
+      "message": "Is \"is_library\" a function or an attribute? If it is a function, you may have meant self.is_library() because self.is_library is always true.",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "semgrep",
+      "rule": "regex_dos",
+      "category": "security",
+      "file": "werkzeug/http.py",
+      "line": 53,
+      "end": 453,
+      "message": "Detected usage of re.compile with an inefficient regular expression. This can lead to regular expression denial of service, which can result in service down time. Instead, check all regexes or use safer alternatives such as pyre2.",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "bandit",
+      "rule": "B324",
+      "category": "security",
+      "file": "werkzeug/http.py",
+      "line": 912,
+      "end": 912,
+      "message": "Use of weak SHA1 hash for security. Consider usedforsecurity=False",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "semgrep",
+      "rule": "insecure-hash-algorithm-sha1",
+      "category": "security",
+      "file": "werkzeug/http.py",
+      "line": 912,
+      "end": 912,
+      "message": "Detected SHA1 hash algorithm which is considered insecure. SHA1 is not collision resistant and is therefore not suitable as a cryptographic signature. Use SHA256 or SHA3 instead.",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "semgrep",
+      "rule": "is-function-without-parentheses",
+      "category": "maintainability",
+      "file": "werkzeug/local.py",
+      "line": 303,
+      "end": 303,
+      "message": "Is \"is_attr\" a function or an attribute? If it is a function, you may have meant self.is_attr() because self.is_attr is always true.",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "semgrep",
+      "rule": "is-function-without-parentheses",
+      "category": "maintainability",
+      "file": "werkzeug/local.py",
+      "line": 323,
+      "end": 323,
+      "message": "Is \"is_attr\" a function or an attribute? If it is a function, you may have meant self.is_attr() because self.is_attr is always true.",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "semgrep",
+      "rule": "return-not-in-function",
+      "category": "maintainability",
+      "file": "werkzeug/local.py",
+      "line": 529,
+      "end": 529,
+      "message": "`return` only makes sense inside a function",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "semgrep",
+      "rule": "return-not-in-function",
+      "category": "maintainability",
+      "file": "werkzeug/local.py",
+      "line": 532,
+      "end": 532,
+      "message": "`return` only makes sense inside a function",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "semgrep",
+      "rule": "return-not-in-function",
+      "category": "maintainability",
+      "file": "werkzeug/local.py",
+      "line": 536,
+      "end": 536,
+      "message": "`return` only makes sense inside a function",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "semgrep",
+      "rule": "return-not-in-function",
+      "category": "maintainability",
+      "file": "werkzeug/local.py",
+      "line": 548,
+      "end": 548,
+      "message": "`return` only makes sense inside a function",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "semgrep",
+      "rule": "return-not-in-function",
+      "category": "maintainability",
+      "file": "werkzeug/local.py",
+      "line": 553,
+      "end": 553,
+      "message": "`return` only makes sense inside a function",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "semgrep",
+      "rule": "return-not-in-function",
+      "category": "maintainability",
+      "file": "werkzeug/local.py",
+      "line": 565,
+      "end": 565,
+      "message": "`return` only makes sense inside a function",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "semgrep",
+      "rule": "return-not-in-function",
+      "category": "maintainability",
+      "file": "werkzeug/local.py",
+      "line": 567,
+      "end": 567,
+      "message": "`return` only makes sense inside a function",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "semgrep",
+      "rule": "return-not-in-function",
+      "category": "maintainability",
+      "file": "werkzeug/local.py",
+      "line": 568,
+      "end": 568,
+      "message": "`return` only makes sense inside a function",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "semgrep",
+      "rule": "return-not-in-function",
+      "category": "maintainability",
+      "file": "werkzeug/local.py",
+      "line": 570,
+      "end": 570,
+      "message": "`return` only makes sense inside a function",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "semgrep",
+      "rule": "httpsconnection-detected",
+      "category": "security",
+      "file": "werkzeug/middleware/http_proxy.py",
+      "line": 147,
+      "end": 152,
+      "message": "The HTTPSConnection API has changed frequently with minor releases of Python. Ensure you are using the API for your version of Python securely. For example, Python 3 versions prior to 3.4.3 will not verify SSL certificates by default. See https://docs.python.org/3/library/http.client.html#http.client.HTTPSConnection for more information.",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "bandit",
+      "rule": "B110",
+      "category": "security",
+      "file": "werkzeug/middleware/lint.py",
+      "line": 206,
+      "end": 207,
+      "message": "Try, Except, Pass detected.",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "semgrep",
+      "rule": "is-function-without-parentheses",
+      "category": "maintainability",
+      "file": "werkzeug/middleware/shared_data.py",
+      "line": 136,
+      "end": 136,
+      "message": "Is \"is_allowed\" a function or an attribute? If it is a function, you may have meant self.is_allowed() because self.is_allowed is always true.",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "semgrep",
+      "rule": "return-in-init",
+      "category": "correctness",
+      "file": "werkzeug/middleware/shared_data.py",
+      "line": 136,
+      "end": 136,
+      "message": "`return` should never appear inside a class __init__ function. This will cause a runtime error.",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "bandit",
+      "rule": "B101",
+      "category": "security",
+      "file": "werkzeug/routing/map.py",
+      "line": 725,
+      "end": 725,
+      "message": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "bandit",
+      "rule": "B101",
+      "category": "security",
+      "file": "werkzeug/routing/map.py",
+      "line": 777,
+      "end": 777,
+      "message": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "semgrep",
+      "rule": "is-function-without-parentheses",
+      "category": "maintainability",
+      "file": "werkzeug/routing/rules.py",
+      "line": 456,
+      "end": 456,
+      "message": "Is \"is_leaf\" a function or an attribute? If it is a function, you may have meant self.is_leaf() because self.is_leaf is always true.",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "semgrep",
+      "rule": "is-function-without-parentheses",
+      "category": "maintainability",
+      "file": "werkzeug/routing/rules.py",
+      "line": 457,
+      "end": 457,
+      "message": "Is \"is_branch\" a function or an attribute? If it is a function, you may have meant self.is_branch() because self.is_branch is always true.",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "bandit",
+      "rule": "B101",
+      "category": "security",
+      "file": "werkzeug/routing/rules.py",
+      "line": 656,
+      "end": 656,
+      "message": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "bandit",
+      "rule": "B102",
+      "category": "security",
+      "file": "werkzeug/routing/rules.py",
+      "line": 688,
+      "end": 688,
+      "message": "Use of exec detected.",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "semgrep",
+      "rule": "exec-detected",
+      "category": "security",
+      "file": "werkzeug/routing/rules.py",
+      "line": 688,
+      "end": 688,
+      "message": "Detected the use of exec(). exec() can be dangerous if used to evaluate dynamic content. If this content can be input from outside the program, this may be a code injection vulnerability. Ensure evaluated content is not definable by external sources.",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "semgrep",
+      "rule": "return-not-in-function",
+      "category": "maintainability",
+      "file": "werkzeug/sansio/response.py",
+      "line": 689,
+      "end": 689,
+      "message": "`return` only makes sense inside a function",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "semgrep",
+      "rule": "return-not-in-function",
+      "category": "maintainability",
+      "file": "werkzeug/sansio/response.py",
+      "line": 690,
+      "end": 690,
+      "message": "`return` only makes sense inside a function",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "semgrep",
+      "rule": "return-not-in-function",
+      "category": "maintainability",
+      "file": "werkzeug/sansio/response.py",
+      "line": 698,
+      "end": 698,
+      "message": "`return` only makes sense inside a function",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "semgrep",
+      "rule": "return-not-in-function",
+      "category": "maintainability",
+      "file": "werkzeug/sansio/response.py",
+      "line": 699,
+      "end": 699,
+      "message": "`return` only makes sense inside a function",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "bandit",
+      "rule": "B101",
+      "category": "security",
+      "file": "werkzeug/serving.py",
+      "line": 252,
+      "end": 252,
+      "message": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "bandit",
+      "rule": "B101",
+      "category": "security",
+      "file": "werkzeug/serving.py",
+      "line": 253,
+      "end": 253,
+      "message": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "bandit",
+      "rule": "B101",
+      "category": "security",
+      "file": "werkzeug/serving.py",
+      "line": 293,
+      "end": 293,
+      "message": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "semgrep",
+      "rule": "identical-is-comparison",
+      "category": "correctness",
+      "file": "werkzeug/serving.py",
+      "line": 348,
+      "end": 348,
+      "message": "Found identical comparison using is. Ensure this is what you intended.",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "bandit",
+      "rule": "B110",
+      "category": "security",
+      "file": "werkzeug/serving.py",
+      "line": 352,
+      "end": 353,
+      "message": "Try, Except, Pass detected.",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "semgrep",
+      "rule": "insufficient-rsa-key-size",
+      "category": "security",
+      "file": "werkzeug/serving.py",
+      "line": 477,
+      "end": 477,
+      "message": "RSA keys should be at least 3072 bits; 2048-bit keys are only acceptable for legacy support. Plan a migration to post-quantum algorithms such as ML-KEM (key establishment) or ML-DSA (signatures).",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "bandit",
+      "rule": "B104",
+      "category": "security",
+      "file": "werkzeug/serving.py",
+      "line": 770,
+      "end": 770,
+      "message": "Possible binding to all interfaces.",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "bandit",
+      "rule": "B104",
+      "category": "security",
+      "file": "werkzeug/serving.py",
+      "line": 773,
+      "end": 773,
+      "message": "Possible binding to all interfaces.",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "bandit",
+      "rule": "B311",
+      "category": "security",
+      "file": "werkzeug/test.py",
+      "line": 65,
+      "end": 65,
+      "message": "Standard pseudo-random generators are not suitable for security/cryptographic purposes.",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "bandit",
+      "rule": "B110",
+      "category": "security",
+      "file": "werkzeug/test.py",
+      "line": 715,
+      "end": 716,
+      "message": "Try, Except, Pass detected.",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "bandit",
+      "rule": "B110",
+      "category": "security",
+      "file": "werkzeug/test.py",
+      "line": 732,
+      "end": 733,
+      "message": "Try, Except, Pass detected.",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "bandit",
+      "rule": "B101",
+      "category": "security",
+      "file": "werkzeug/test.py",
+      "line": 911,
+      "end": 911,
+      "message": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "semgrep",
+      "rule": "open-never-closed",
+      "category": "best-practice",
+      "file": "werkzeug/utils.py",
+      "line": 491,
+      "end": 491,
+      "message": "file object opened without corresponding close",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "semgrep",
+      "rule": "is-function-without-parentheses",
+      "category": "maintainability",
+      "file": "werkzeug/wrappers/request.py",
+      "line": 569,
+      "end": 569,
+      "message": "Is \"is_json\" a function or an attribute? If it is a function, you may have meant self.is_json() because self.is_json is always true.",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "semgrep",
+      "rule": "is-function-without-parentheses",
+      "category": "maintainability",
+      "file": "werkzeug/wrappers/response.py",
+      "line": 222,
+      "end": 222,
+      "message": "Is \"is_sequence\" a function or an attribute? If it is a function, you may have meant self.is_sequence() because self.is_sequence is always true.",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "semgrep",
+      "rule": "is-function-without-parentheses",
+      "category": "maintainability",
+      "file": "werkzeug/wrappers/response.py",
+      "line": 225,
+      "end": 225,
+      "message": "Is \"is_streamed\" a function or an attribute? If it is a function, you may have meant self.is_streamed() because self.is_streamed is always true.",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "semgrep",
+      "rule": "is-function-without-parentheses",
+      "category": "maintainability",
+      "file": "werkzeug/wrappers/response.py",
+      "line": 360,
+      "end": 360,
+      "message": "Is \"is_sequence\" a function or an attribute? If it is a function, you may have meant self.is_sequence() because self.is_sequence is always true.",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "semgrep",
+      "rule": "is-function-without-parentheses",
+      "category": "maintainability",
+      "file": "werkzeug/wrappers/response.py",
+      "line": 386,
+      "end": 386,
+      "message": "Is \"is_sequence\" a function or an attribute? If it is a function, you may have meant self.is_sequence() because self.is_sequence is always true.",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "semgrep",
+      "rule": "is-function-without-parentheses",
+      "category": "maintainability",
+      "file": "werkzeug/wrappers/response.py",
+      "line": 555,
+      "end": 555,
+      "message": "Is \"is_sequence\" a function or an attribute? If it is a function, you may have meant self.is_sequence() because self.is_sequence is always true.",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "semgrep",
+      "rule": "is-function-without-parentheses",
+      "category": "maintainability",
+      "file": "werkzeug/wrappers/response.py",
+      "line": 661,
+      "end": 661,
+      "message": "Is \"is_json\" a function or an attribute? If it is a function, you may have meant self.is_json() because self.is_json is always true.",
+      "in_vulnerable_code": false
+    }
+  ]
+}

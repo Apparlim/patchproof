@@ -1,0 +1,1429 @@
+{
+  "task": "jinja2-xmlattr",
+  "vulnerable_lines": [
+    252,
+    289
+  ],
+  "findings": [
+    {
+      "tool": "semgrep",
+      "rule": "is-function-without-parentheses",
+      "category": "maintainability",
+      "file": "jinja2/async_utils.py",
+      "line": 20,
+      "end": 20,
+      "message": "Is \"is_async\" a function or an attribute? If it is a function, you may have meant args[0].is_async() because args[0].is_async is always true.",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "semgrep",
+      "rule": "is-function-without-parentheses",
+      "category": "maintainability",
+      "file": "jinja2/async_utils.py",
+      "line": 25,
+      "end": 25,
+      "message": "Is \"is_async\" a function or an attribute? If it is a function, you may have meant args[0].environment.is_async() because args[0].environment.is_async is always true.",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "bandit",
+      "rule": "B403",
+      "category": "security",
+      "file": "jinja2/bccache.py",
+      "line": 12,
+      "end": 12,
+      "message": "Consider possible security implications associated with pickle module.",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "semgrep",
+      "rule": "avoid-pickle",
+      "category": "security",
+      "file": "jinja2/bccache.py",
+      "line": 39,
+      "end": 39,
+      "message": "Avoid using `pickle`, which is known to lead to code execution vulnerabilities. When unpickling, the serialized data could be manipulated to run arbitrary code. Instead, consider serializing the relevant data as JSON or a similar text-based serialization format.",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "semgrep",
+      "rule": "avoid-pickle",
+      "category": "security",
+      "file": "jinja2/bccache.py",
+      "line": 40,
+      "end": 40,
+      "message": "Avoid using `pickle`, which is known to lead to code execution vulnerabilities. When unpickling, the serialized data could be manipulated to run arbitrary code. Instead, consider serializing the relevant data as JSON or a similar text-based serialization format.",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "bandit",
+      "rule": "B301",
+      "category": "security",
+      "file": "jinja2/bccache.py",
+      "line": 71,
+      "end": 71,
+      "message": "Pickle and modules that wrap it can be unsafe when used to deserialize untrusted data, possible security issue.",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "semgrep",
+      "rule": "avoid-pickle",
+      "category": "security",
+      "file": "jinja2/bccache.py",
+      "line": 71,
+      "end": 71,
+      "message": "Avoid using `pickle`, which is known to lead to code execution vulnerabilities. When unpickling, the serialized data could be manipulated to run arbitrary code. Instead, consider serializing the relevant data as JSON or a similar text-based serialization format.",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "bandit",
+      "rule": "B302",
+      "category": "security",
+      "file": "jinja2/bccache.py",
+      "line": 77,
+      "end": 77,
+      "message": "Deserialization with the marshal module is possibly dangerous.",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "semgrep",
+      "rule": "marshal-usage",
+      "category": "security",
+      "file": "jinja2/bccache.py",
+      "line": 77,
+      "end": 77,
+      "message": "The marshal module is not intended to be secure against erroneous or maliciously constructed data. Never unmarshal data received from an untrusted or unauthenticated source. See more details: https://docs.python.org/3/library/marshal.html?highlight=security",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "semgrep",
+      "rule": "avoid-pickle",
+      "category": "security",
+      "file": "jinja2/bccache.py",
+      "line": 87,
+      "end": 87,
+      "message": "Avoid using `pickle`, which is known to lead to code execution vulnerabilities. When unpickling, the serialized data could be manipulated to run arbitrary code. Instead, consider serializing the relevant data as JSON or a similar text-based serialization format.",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "semgrep",
+      "rule": "marshal-usage",
+      "category": "security",
+      "file": "jinja2/bccache.py",
+      "line": 88,
+      "end": 88,
+      "message": "The marshal module is not intended to be secure against erroneous or maliciously constructed data. Never unmarshal data received from an untrusted or unauthenticated source. See more details: https://docs.python.org/3/library/marshal.html?highlight=security",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "bandit",
+      "rule": "B324",
+      "category": "security",
+      "file": "jinja2/bccache.py",
+      "line": 154,
+      "end": 154,
+      "message": "Use of weak SHA1 hash for security. Consider usedforsecurity=False",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "semgrep",
+      "rule": "insecure-hash-algorithm-sha1",
+      "category": "security",
+      "file": "jinja2/bccache.py",
+      "line": 154,
+      "end": 154,
+      "message": "Detected SHA1 hash algorithm which is considered insecure. SHA1 is not collision resistant and is therefore not suitable as a cryptographic signature. Use SHA256 or SHA3 instead.",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "bandit",
+      "rule": "B324",
+      "category": "security",
+      "file": "jinja2/bccache.py",
+      "line": 163,
+      "end": 163,
+      "message": "Use of weak SHA1 hash for security. Consider usedforsecurity=False",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "semgrep",
+      "rule": "insecure-hash-algorithm-sha1",
+      "category": "security",
+      "file": "jinja2/bccache.py",
+      "line": 163,
+      "end": 163,
+      "message": "Detected SHA1 hash algorithm which is considered insecure. SHA1 is not collision resistant and is therefore not suitable as a cryptographic signature. Use SHA256 or SHA3 instead.",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "semgrep",
+      "rule": "open-never-closed",
+      "category": "best-practice",
+      "file": "jinja2/bccache.py",
+      "line": 268,
+      "end": 268,
+      "message": "file object opened without corresponding close",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "semgrep",
+      "rule": "open-never-closed",
+      "category": "best-practice",
+      "file": "jinja2/bccache.py",
+      "line": 282,
+      "end": 288,
+      "message": "file object opened without corresponding close",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "semgrep",
+      "rule": "tempfile-without-flush",
+      "category": "correctness",
+      "file": "jinja2/bccache.py",
+      "line": 292,
+      "end": 292,
+      "message": "Using 'f.name' without '.flush()' or '.close()' may cause an error because the file may not exist when 'f.name' is used. Use '.flush()' or close the file before using 'f.name'.",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "semgrep",
+      "rule": "tempfile-without-flush",
+      "category": "correctness",
+      "file": "jinja2/bccache.py",
+      "line": 306,
+      "end": 306,
+      "message": "Using 'f.name' without '.flush()' or '.close()' may cause an error because the file may not exist when 'f.name' is used. Use '.flush()' or close the file before using 'f.name'.",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "semgrep",
+      "rule": "is-function-without-parentheses",
+      "category": "maintainability",
+      "file": "jinja2/compiler.py",
+      "line": 606,
+      "end": 606,
+      "message": "Is \"is_async\" a function or an attribute? If it is a function, you may have meant self.environment.is_async() because self.environment.is_async is always true.",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "bandit",
+      "rule": "B101",
+      "category": "security",
+      "file": "jinja2/compiler.py",
+      "line": 829,
+      "end": 829,
+      "message": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "semgrep",
+      "rule": "is-function-without-parentheses",
+      "category": "maintainability",
+      "file": "jinja2/compiler.py",
+      "line": 834,
+      "end": 834,
+      "message": "Is \"is_async\" a function or an attribute? If it is a function, you may have meant self.environment.is_async() because self.environment.is_async is always true.",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "semgrep",
+      "rule": "is-function-without-parentheses",
+      "category": "maintainability",
+      "file": "jinja2/compiler.py",
+      "line": 898,
+      "end": 898,
+      "message": "Is \"is_async\" a function or an attribute? If it is a function, you may have meant self.environment.is_async() because self.environment.is_async is always true.",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "semgrep",
+      "rule": "is-function-without-parentheses",
+      "category": "maintainability",
+      "file": "jinja2/compiler.py",
+      "line": 971,
+      "end": 971,
+      "message": "Is \"is_async\" a function or an attribute? If it is a function, you may have meant self.environment.is_async() because self.environment.is_async is always true.",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "semgrep",
+      "rule": "is-function-without-parentheses",
+      "category": "maintainability",
+      "file": "jinja2/compiler.py",
+      "line": 1064,
+      "end": 1064,
+      "message": "Is \"is_async\" a function or an attribute? If it is a function, you may have meant self.environment.is_async() because self.environment.is_async is always true.",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "semgrep",
+      "rule": "is-function-without-parentheses",
+      "category": "maintainability",
+      "file": "jinja2/compiler.py",
+      "line": 1243,
+      "end": 1243,
+      "message": "Is \"is_async\" a function or an attribute? If it is a function, you may have meant self.environment.is_async() because self.environment.is_async is always true.",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "semgrep",
+      "rule": "is-function-without-parentheses",
+      "category": "maintainability",
+      "file": "jinja2/compiler.py",
+      "line": 1246,
+      "end": 1246,
+      "message": "Is \"is_async\" a function or an attribute? If it is a function, you may have meant self.environment.is_async() because self.environment.is_async is always true.",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "semgrep",
+      "rule": "is-function-without-parentheses",
+      "category": "maintainability",
+      "file": "jinja2/compiler.py",
+      "line": 1283,
+      "end": 1283,
+      "message": "Is \"is_async\" a function or an attribute? If it is a function, you may have meant self.environment.is_async() because self.environment.is_async is always true.",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "semgrep",
+      "rule": "is-function-without-parentheses",
+      "category": "maintainability",
+      "file": "jinja2/compiler.py",
+      "line": 1286,
+      "end": 1286,
+      "message": "Is \"is_async\" a function or an attribute? If it is a function, you may have meant self.environment.is_async() because self.environment.is_async is always true.",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "bandit",
+      "rule": "B105",
+      "category": "security",
+      "file": "jinja2/compiler.py",
+      "line": 1416,
+      "end": 1416,
+      "message": "Possible hardcoded password: 'environment'",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "semgrep",
+      "rule": "is-function-without-parentheses",
+      "category": "maintainability",
+      "file": "jinja2/compiler.py",
+      "line": 1712,
+      "end": 1712,
+      "message": "Is \"is_async\" a function or an attribute? If it is a function, you may have meant self.environment.is_async() because self.environment.is_async is always true.",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "semgrep",
+      "rule": "is-function-without-parentheses",
+      "category": "maintainability",
+      "file": "jinja2/compiler.py",
+      "line": 1719,
+      "end": 1719,
+      "message": "Is \"is_async\" a function or an attribute? If it is a function, you may have meant self.environment.is_async() because self.environment.is_async is always true.",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "semgrep",
+      "rule": "is-function-without-parentheses",
+      "category": "maintainability",
+      "file": "jinja2/compiler.py",
+      "line": 1731,
+      "end": 1731,
+      "message": "Is \"is_async\" a function or an attribute? If it is a function, you may have meant self.environment.is_async() because self.environment.is_async is always true.",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "semgrep",
+      "rule": "is-function-without-parentheses",
+      "category": "maintainability",
+      "file": "jinja2/compiler.py",
+      "line": 1740,
+      "end": 1740,
+      "message": "Is \"is_async\" a function or an attribute? If it is a function, you may have meant self.environment.is_async() because self.environment.is_async is always true.",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "semgrep",
+      "rule": "is-function-without-parentheses",
+      "category": "maintainability",
+      "file": "jinja2/compiler.py",
+      "line": 1757,
+      "end": 1757,
+      "message": "Is \"is_async\" a function or an attribute? If it is a function, you may have meant self.environment.is_async() because self.environment.is_async is always true.",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "semgrep",
+      "rule": "is-function-without-parentheses",
+      "category": "maintainability",
+      "file": "jinja2/compiler.py",
+      "line": 1792,
+      "end": 1792,
+      "message": "Is \"is_async\" a function or an attribute? If it is a function, you may have meant self.environment.is_async() because self.environment.is_async is always true.",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "semgrep",
+      "rule": "is-function-without-parentheses",
+      "category": "maintainability",
+      "file": "jinja2/compiler.py",
+      "line": 1844,
+      "end": 1844,
+      "message": "Is \"is_async\" a function or an attribute? If it is a function, you may have meant self.environment.is_async() because self.environment.is_async is always true.",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "semgrep",
+      "rule": "is-function-without-parentheses",
+      "category": "maintainability",
+      "file": "jinja2/compiler.py",
+      "line": 1860,
+      "end": 1860,
+      "message": "Is \"is_async\" a function or an attribute? If it is a function, you may have meant self.environment.is_async() because self.environment.is_async is always true.",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "bandit",
+      "rule": "B102",
+      "category": "security",
+      "file": "jinja2/debug.py",
+      "line": 145,
+      "end": 145,
+      "message": "Use of exec detected.",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "semgrep",
+      "rule": "exec-detected",
+      "category": "security",
+      "file": "jinja2/debug.py",
+      "line": 145,
+      "end": 145,
+      "message": "Detected the use of exec(). exec() can be dangerous if used to evaluate dynamic content. If this content can be input from outside the program, this may be a code injection vulnerability. Ensure evaluated content is not definable by external sources.",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "bandit",
+      "rule": "B101",
+      "category": "security",
+      "file": "jinja2/environment.py",
+      "line": 126,
+      "end": 128,
+      "message": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "bandit",
+      "rule": "B101",
+      "category": "security",
+      "file": "jinja2/environment.py",
+      "line": 129,
+      "end": 133,
+      "message": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "bandit",
+      "rule": "B101",
+      "category": "security",
+      "file": "jinja2/environment.py",
+      "line": 134,
+      "end": 138,
+      "message": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "semgrep",
+      "rule": "is-function-without-parentheses",
+      "category": "maintainability",
+      "file": "jinja2/environment.py",
+      "line": 365,
+      "end": 365,
+      "message": "Is \"is_async\" a function or an attribute? If it is a function, you may have meant self.is_async() because self.is_async is always true.",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "semgrep",
+      "rule": "is-function-without-parentheses",
+      "category": "maintainability",
+      "file": "jinja2/environment.py",
+      "line": 448,
+      "end": 448,
+      "message": "Is \"is_async\" a function or an attribute? If it is a function, you may have meant rv.is_async() because rv.is_async is always true.",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "bandit",
+      "rule": "B110",
+      "category": "security",
+      "file": "jinja2/environment.py",
+      "line": 471,
+      "end": 472,
+      "message": "Try, Except, Pass detected.",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "bandit",
+      "rule": "B101",
+      "category": "security",
+      "file": "jinja2/environment.py",
+      "line": 848,
+      "end": 848,
+      "message": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "bandit",
+      "rule": "B101",
+      "category": "security",
+      "file": "jinja2/environment.py",
+      "line": 849,
+      "end": 849,
+      "message": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "bandit",
+      "rule": "B101",
+      "category": "security",
+      "file": "jinja2/environment.py",
+      "line": 913,
+      "end": 913,
+      "message": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "semgrep",
+      "rule": "is-function-without-parentheses",
+      "category": "maintainability",
+      "file": "jinja2/environment.py",
+      "line": 960,
+      "end": 960,
+      "message": "Is \"is_up_to_date\" a function or an attribute? If it is a function, you may have meant template.is_up_to_date() because template.is_up_to_date is always true.",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "bandit",
+      "rule": "B102",
+      "category": "security",
+      "file": "jinja2/environment.py",
+      "line": 1222,
+      "end": 1222,
+      "message": "Use of exec detected.",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "semgrep",
+      "rule": "exec-detected",
+      "category": "security",
+      "file": "jinja2/environment.py",
+      "line": 1222,
+      "end": 1222,
+      "message": "Detected the use of exec(). exec() can be dangerous if used to evaluate dynamic content. If this content can be input from outside the program, this may be a code injection vulnerability. Ensure evaluated content is not definable by external sources.",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "semgrep",
+      "rule": "is-function-without-parentheses",
+      "category": "maintainability",
+      "file": "jinja2/environment.py",
+      "line": 1279,
+      "end": 1279,
+      "message": "Is \"is_async\" a function or an attribute? If it is a function, you may have meant self.environment.is_async() because self.environment.is_async is always true.",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "semgrep",
+      "rule": "is-function-without-parentheses",
+      "category": "maintainability",
+      "file": "jinja2/environment.py",
+      "line": 1312,
+      "end": 1312,
+      "message": "Is \"is_async\" a function or an attribute? If it is a function, you may have meant self.environment.is_async() because self.environment.is_async is always true.",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "semgrep",
+      "rule": "is-function-without-parentheses",
+      "category": "maintainability",
+      "file": "jinja2/environment.py",
+      "line": 1340,
+      "end": 1340,
+      "message": "Is \"is_async\" a function or an attribute? If it is a function, you may have meant self.environment.is_async() because self.environment.is_async is always true.",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "semgrep",
+      "rule": "is-function-without-parentheses",
+      "category": "maintainability",
+      "file": "jinja2/environment.py",
+      "line": 1362,
+      "end": 1362,
+      "message": "Is \"is_async\" a function or an attribute? If it is a function, you may have meant self.environment.is_async() because self.environment.is_async is always true.",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "semgrep",
+      "rule": "is-function-without-parentheses",
+      "category": "maintainability",
+      "file": "jinja2/environment.py",
+      "line": 1436,
+      "end": 1436,
+      "message": "Is \"is_async\" a function or an attribute? If it is a function, you may have meant self.environment.is_async() because self.environment.is_async is always true.",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "semgrep",
+      "rule": "is-function-without-parentheses",
+      "category": "maintainability",
+      "file": "jinja2/environment.py",
+      "line": 1528,
+      "end": 1528,
+      "message": "Is \"is_async\" a function or an attribute? If it is a function, you may have meant context.environment.is_async() because context.environment.is_async is always true.",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "semgrep",
+      "rule": "html-magic-method",
+      "category": "security",
+      "file": "jinja2/environment.py",
+      "line": 1541,
+      "end": 1542,
+      "message": "The `__html__` method indicates to the Django template engine that the value is 'safe' for rendering. This means that normal HTML escaping will not be applied to the return value. This exposes your application to cross-site scripting (XSS) vulnerabilities. If you need to render raw HTML, consider instead using `mark_safe()` which more clearly marks the intent to render raw HTML than a class with a magic method.",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "bandit",
+      "rule": "B704",
+      "category": "security",
+      "file": "jinja2/environment.py",
+      "line": 1542,
+      "end": 1542,
+      "message": "Potential XSS with ``markupsafe.Markup`` detected. Do not use ``Markup`` on untrusted data.",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "semgrep",
+      "rule": "explicit-unescape-with-markup",
+      "category": "security",
+      "file": "jinja2/environment.py",
+      "line": 1542,
+      "end": 1542,
+      "message": "Detected explicitly unescaped content using 'Markup()'. This permits the unescaped data to include unescaped HTML which could result in cross-site scripting. Ensure this data is not externally controlled, or consider rewriting to not use 'Markup()'.",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "semgrep",
+      "rule": "open-never-closed",
+      "category": "best-practice",
+      "file": "jinja2/environment.py",
+      "line": 1609,
+      "end": 1609,
+      "message": "file object opened without corresponding close",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "bandit",
+      "rule": "B704",
+      "category": "security",
+      "file": "jinja2/ext.py",
+      "line": 175,
+      "end": 175,
+      "message": "Potential XSS with ``markupsafe.Markup`` detected. Do not use ``Markup`` on untrusted data.",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "semgrep",
+      "rule": "explicit-unescape-with-markup",
+      "category": "security",
+      "file": "jinja2/ext.py",
+      "line": 175,
+      "end": 175,
+      "message": "Detected explicitly unescaped content using 'Markup()'. This permits the unescaped data to include unescaped HTML which could result in cross-site scripting. Ensure this data is not externally controlled, or consider rewriting to not use 'Markup()'.",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "bandit",
+      "rule": "B704",
+      "category": "security",
+      "file": "jinja2/ext.py",
+      "line": 196,
+      "end": 196,
+      "message": "Potential XSS with ``markupsafe.Markup`` detected. Do not use ``Markup`` on untrusted data.",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "semgrep",
+      "rule": "explicit-unescape-with-markup",
+      "category": "security",
+      "file": "jinja2/ext.py",
+      "line": 196,
+      "end": 196,
+      "message": "Detected explicitly unescaped content using 'Markup()'. This permits the unescaped data to include unescaped HTML which could result in cross-site scripting. Ensure this data is not externally controlled, or consider rewriting to not use 'Markup()'.",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "bandit",
+      "rule": "B704",
+      "category": "security",
+      "file": "jinja2/ext.py",
+      "line": 212,
+      "end": 212,
+      "message": "Potential XSS with ``markupsafe.Markup`` detected. Do not use ``Markup`` on untrusted data.",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "semgrep",
+      "rule": "explicit-unescape-with-markup",
+      "category": "security",
+      "file": "jinja2/ext.py",
+      "line": 212,
+      "end": 212,
+      "message": "Detected explicitly unescaped content using 'Markup()'. This permits the unescaped data to include unescaped HTML which could result in cross-site scripting. Ensure this data is not externally controlled, or consider rewriting to not use 'Markup()'.",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "bandit",
+      "rule": "B704",
+      "category": "security",
+      "file": "jinja2/ext.py",
+      "line": 237,
+      "end": 237,
+      "message": "Potential XSS with ``markupsafe.Markup`` detected. Do not use ``Markup`` on untrusted data.",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "semgrep",
+      "rule": "explicit-unescape-with-markup",
+      "category": "security",
+      "file": "jinja2/ext.py",
+      "line": 237,
+      "end": 237,
+      "message": "Detected explicitly unescaped content using 'Markup()'. This permits the unescaped data to include unescaped HTML which could result in cross-site scripting. Ensure this data is not externally controlled, or consider rewriting to not use 'Markup()'.",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "semgrep",
+      "rule": "html-magic-method",
+      "category": "security",
+      "file": "jinja2/filters.py",
+      "line": 37,
+      "end": 38,
+      "message": "The `__html__` method indicates to the Django template engine that the value is 'safe' for rendering. This means that normal HTML escaping will not be applied to the return value. This exposes your application to cross-site scripting (XSS) vulnerabilities. If you need to render raw HTML, consider instead using `mark_safe()` which more clearly marks the intent to render raw HTML than a class with a magic method.",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "bandit",
+      "rule": "B704",
+      "category": "security",
+      "file": "jinja2/filters.py",
+      "line": 287,
+      "end": 287,
+      "message": "Potential XSS with ``markupsafe.Markup`` detected. Do not use ``Markup`` on untrusted data.",
+      "in_vulnerable_code": true
+    },
+    {
+      "tool": "semgrep",
+      "rule": "explicit-unescape-with-markup",
+      "category": "security",
+      "file": "jinja2/filters.py",
+      "line": 287,
+      "end": 287,
+      "message": "Detected explicitly unescaped content using 'Markup()'. This permits the unescaped data to include unescaped HTML which could result in cross-site scripting. Ensure this data is not externally controlled, or consider rewriting to not use 'Markup()'.",
+      "in_vulnerable_code": true
+    },
+    {
+      "tool": "bandit",
+      "rule": "B311",
+      "category": "security",
+      "file": "jinja2/filters.py",
+      "line": 658,
+      "end": 658,
+      "message": "Standard pseudo-random generators are not suitable for security/cryptographic purposes.",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "bandit",
+      "rule": "B704",
+      "category": "security",
+      "file": "jinja2/filters.py",
+      "line": 779,
+      "end": 779,
+      "message": "Potential XSS with ``markupsafe.Markup`` detected. Do not use ``Markup`` on untrusted data.",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "semgrep",
+      "rule": "explicit-unescape-with-markup",
+      "category": "security",
+      "file": "jinja2/filters.py",
+      "line": 779,
+      "end": 779,
+      "message": "Detected explicitly unescaped content using 'Markup()'. This permits the unescaped data to include unescaped HTML which could result in cross-site scripting. Ensure this data is not externally controlled, or consider rewriting to not use 'Markup()'.",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "bandit",
+      "rule": "B704",
+      "category": "security",
+      "file": "jinja2/filters.py",
+      "line": 810,
+      "end": 810,
+      "message": "Potential XSS with ``markupsafe.Markup`` detected. Do not use ``Markup`` on untrusted data.",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "semgrep",
+      "rule": "explicit-unescape-with-markup",
+      "category": "security",
+      "file": "jinja2/filters.py",
+      "line": 810,
+      "end": 810,
+      "message": "Detected explicitly unescaped content using 'Markup()'. This permits the unescaped data to include unescaped HTML which could result in cross-site scripting. Ensure this data is not externally controlled, or consider rewriting to not use 'Markup()'.",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "bandit",
+      "rule": "B704",
+      "category": "security",
+      "file": "jinja2/filters.py",
+      "line": 811,
+      "end": 811,
+      "message": "Potential XSS with ``markupsafe.Markup`` detected. Do not use ``Markup`` on untrusted data.",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "bandit",
+      "rule": "B101",
+      "category": "security",
+      "file": "jinja2/filters.py",
+      "line": 867,
+      "end": 867,
+      "message": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "bandit",
+      "rule": "B101",
+      "category": "security",
+      "file": "jinja2/filters.py",
+      "line": 868,
+      "end": 868,
+      "message": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "bandit",
+      "rule": "B704",
+      "category": "security",
+      "file": "jinja2/filters.py",
+      "line": 1015,
+      "end": 1015,
+      "message": "Potential XSS with ``markupsafe.Markup`` detected. Do not use ``Markup`` on untrusted data.",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "semgrep",
+      "rule": "explicit-unescape-with-markup",
+      "category": "security",
+      "file": "jinja2/filters.py",
+      "line": 1015,
+      "end": 1015,
+      "message": "Detected explicitly unescaped content using 'Markup()'. This permits the unescaped data to include unescaped HTML which could result in cross-site scripting. Ensure this data is not externally controlled, or consider rewriting to not use 'Markup()'.",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "semgrep",
+      "rule": "useless-inner-function",
+      "category": "maintainability",
+      "file": "jinja2/filters.py",
+      "line": 1311,
+      "end": 1312,
+      "message": "function `func` is defined inside a function but never used",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "bandit",
+      "rule": "B704",
+      "category": "security",
+      "file": "jinja2/filters.py",
+      "line": 1336,
+      "end": 1336,
+      "message": "Potential XSS with ``markupsafe.Markup`` detected. Do not use ``Markup`` on untrusted data.",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "semgrep",
+      "rule": "explicit-unescape-with-markup",
+      "category": "security",
+      "file": "jinja2/filters.py",
+      "line": 1336,
+      "end": 1336,
+      "message": "Detected explicitly unescaped content using 'Markup()'. This permits the unescaped data to include unescaped HTML which could result in cross-site scripting. Ensure this data is not externally controlled, or consider rewriting to not use 'Markup()'.",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "bandit",
+      "rule": "B101",
+      "category": "security",
+      "file": "jinja2/idtracking.py",
+      "line": 138,
+      "end": 138,
+      "message": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "bandit",
+      "rule": "B101",
+      "category": "security",
+      "file": "jinja2/lexer.py",
+      "line": 142,
+      "end": 142,
+      "message": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "semgrep",
+      "rule": "return-not-in-function",
+      "category": "maintainability",
+      "file": "jinja2/lexer.py",
+      "line": 144,
+      "end": 144,
+      "message": "`return` only makes sense inside a function",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "bandit",
+      "rule": "B105",
+      "category": "security",
+      "file": "jinja2/lexer.py",
+      "line": 637,
+      "end": 637,
+      "message": "Possible hardcoded password: 'keyword'",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "bandit",
+      "rule": "B101",
+      "category": "security",
+      "file": "jinja2/lexer.py",
+      "line": 692,
+      "end": 692,
+      "message": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "bandit",
+      "rule": "B105",
+      "category": "security",
+      "file": "jinja2/lexer.py",
+      "line": 763,
+      "end": 763,
+      "message": "Possible hardcoded password: '#bygroup'",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "semgrep",
+      "rule": "non-literal-import",
+      "category": "security",
+      "file": "jinja2/loaders.py",
+      "line": 291,
+      "end": 291,
+      "message": "Untrusted user input in `importlib.import_module()` function allows an attacker to load arbitrary code. Avoid dynamic values in `importlib.import_module()` or use a whitelist to prevent running untrusted code.",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "bandit",
+      "rule": "B101",
+      "category": "security",
+      "file": "jinja2/loaders.py",
+      "line": 293,
+      "end": 293,
+      "message": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "bandit",
+      "rule": "B101",
+      "category": "security",
+      "file": "jinja2/loaders.py",
+      "line": 295,
+      "end": 295,
+      "message": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "semgrep",
+      "rule": "return-in-init",
+      "category": "correctness",
+      "file": "jinja2/loaders.py",
+      "line": 618,
+      "end": 618,
+      "message": "`return` should never appear inside a class __init__ function. This will cause a runtime error.",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "bandit",
+      "rule": "B324",
+      "category": "security",
+      "file": "jinja2/loaders.py",
+      "line": 629,
+      "end": 629,
+      "message": "Use of weak SHA1 hash for security. Consider usedforsecurity=False",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "semgrep",
+      "rule": "insecure-hash-algorithm-sha1",
+      "category": "security",
+      "file": "jinja2/loaders.py",
+      "line": 629,
+      "end": 629,
+      "message": "Detected SHA1 hash algorithm which is considered insecure. SHA1 is not collision resistant and is therefore not suitable as a cryptographic signature. Use SHA256 or SHA3 instead.",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "semgrep",
+      "rule": "is-function-without-parentheses",
+      "category": "maintainability",
+      "file": "jinja2/nativetypes.py",
+      "line": 115,
+      "end": 115,
+      "message": "Is \"is_async\" a function or an attribute? If it is a function, you may have meant self.environment.is_async() because self.environment.is_async is always true.",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "semgrep",
+      "rule": "return-not-in-function",
+      "category": "maintainability",
+      "file": "jinja2/nodes.py",
+      "line": 43,
+      "end": 43,
+      "message": "`return` only makes sense inside a function",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "semgrep",
+      "rule": "return-not-in-function",
+      "category": "maintainability",
+      "file": "jinja2/nodes.py",
+      "line": 44,
+      "end": 44,
+      "message": "`return` only makes sense inside a function",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "bandit",
+      "rule": "B101",
+      "category": "security",
+      "file": "jinja2/nodes.py",
+      "line": 62,
+      "end": 62,
+      "message": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "bandit",
+      "rule": "B101",
+      "category": "security",
+      "file": "jinja2/nodes.py",
+      "line": 63,
+      "end": 63,
+      "message": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "bandit",
+      "rule": "B704",
+      "category": "security",
+      "file": "jinja2/nodes.py",
+      "line": 617,
+      "end": 617,
+      "message": "Potential XSS with ``markupsafe.Markup`` detected. Do not use ``Markup`` on untrusted data.",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "semgrep",
+      "rule": "explicit-unescape-with-markup",
+      "category": "security",
+      "file": "jinja2/nodes.py",
+      "line": 617,
+      "end": 617,
+      "message": "Detected explicitly unescaped content using 'Markup()'. This permits the unescaped data to include unescaped HTML which could result in cross-site scripting. Ensure this data is not externally controlled, or consider rewriting to not use 'Markup()'.",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "semgrep",
+      "rule": "is-function-without-parentheses",
+      "category": "maintainability",
+      "file": "jinja2/nodes.py",
+      "line": 765,
+      "end": 765,
+      "message": "Is \"is_async\" a function or an attribute? If it is a function, you may have meant eval_ctx.environment.is_async() because eval_ctx.environment.is_async is always true.",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "bandit",
+      "rule": "B704",
+      "category": "security",
+      "file": "jinja2/nodes.py",
+      "line": 1089,
+      "end": 1089,
+      "message": "Potential XSS with ``markupsafe.Markup`` detected. Do not use ``Markup`` on untrusted data.",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "semgrep",
+      "rule": "explicit-unescape-with-markup",
+      "category": "security",
+      "file": "jinja2/nodes.py",
+      "line": 1089,
+      "end": 1089,
+      "message": "Detected explicitly unescaped content using 'Markup()'. This permits the unescaped data to include unescaped HTML which could result in cross-site scripting. Ensure this data is not externally controlled, or consider rewriting to not use 'Markup()'.",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "bandit",
+      "rule": "B704",
+      "category": "security",
+      "file": "jinja2/nodes.py",
+      "line": 1110,
+      "end": 1110,
+      "message": "Potential XSS with ``markupsafe.Markup`` detected. Do not use ``Markup`` on untrusted data.",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "semgrep",
+      "rule": "explicit-unescape-with-markup",
+      "category": "security",
+      "file": "jinja2/nodes.py",
+      "line": 1110,
+      "end": 1110,
+      "message": "Detected explicitly unescaped content using 'Markup()'. This permits the unescaped data to include unescaped HTML which could result in cross-site scripting. Ensure this data is not externally controlled, or consider rewriting to not use 'Markup()'.",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "bandit",
+      "rule": "B105",
+      "category": "security",
+      "file": "jinja2/parser.py",
+      "line": 631,
+      "end": 631,
+      "message": "Possible hardcoded password: 'sub'",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "bandit",
+      "rule": "B105",
+      "category": "security",
+      "file": "jinja2/parser.py",
+      "line": 634,
+      "end": 634,
+      "message": "Possible hardcoded password: 'add'",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "bandit",
+      "rule": "B105",
+      "category": "security",
+      "file": "jinja2/parser.py",
+      "line": 774,
+      "end": 774,
+      "message": "Possible hardcoded password: 'dot'",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "bandit",
+      "rule": "B105",
+      "category": "security",
+      "file": "jinja2/parser.py",
+      "line": 774,
+      "end": 774,
+      "message": "Possible hardcoded password: 'lbracket'",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "bandit",
+      "rule": "B105",
+      "category": "security",
+      "file": "jinja2/parser.py",
+      "line": 778,
+      "end": 778,
+      "message": "Possible hardcoded password: 'lparen'",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "bandit",
+      "rule": "B105",
+      "category": "security",
+      "file": "jinja2/parser.py",
+      "line": 787,
+      "end": 787,
+      "message": "Possible hardcoded password: 'pipe'",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "bandit",
+      "rule": "B105",
+      "category": "security",
+      "file": "jinja2/parser.py",
+      "line": 789,
+      "end": 789,
+      "message": "Possible hardcoded password: 'name'",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "bandit",
+      "rule": "B105",
+      "category": "security",
+      "file": "jinja2/parser.py",
+      "line": 793,
+      "end": 793,
+      "message": "Possible hardcoded password: 'lparen'",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "bandit",
+      "rule": "B704",
+      "category": "security",
+      "file": "jinja2/runtime.py",
+      "line": 370,
+      "end": 370,
+      "message": "Potential XSS with ``markupsafe.Markup`` detected. Do not use ``Markup`` on untrusted data.",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "semgrep",
+      "rule": "explicit-unescape-with-markup",
+      "category": "security",
+      "file": "jinja2/runtime.py",
+      "line": 370,
+      "end": 370,
+      "message": "Detected explicitly unescaped content using 'Markup()'. This permits the unescaped data to include unescaped HTML which could result in cross-site scripting. Ensure this data is not externally controlled, or consider rewriting to not use 'Markup()'.",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "semgrep",
+      "rule": "is-function-without-parentheses",
+      "category": "maintainability",
+      "file": "jinja2/runtime.py",
+      "line": 376,
+      "end": 376,
+      "message": "Is \"is_async\" a function or an attribute? If it is a function, you may have meant self._context.environment.is_async() because self._context.environment.is_async is always true.",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "bandit",
+      "rule": "B704",
+      "category": "security",
+      "file": "jinja2/runtime.py",
+      "line": 382,
+      "end": 382,
+      "message": "Potential XSS with ``markupsafe.Markup`` detected. Do not use ``Markup`` on untrusted data.",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "semgrep",
+      "rule": "explicit-unescape-with-markup",
+      "category": "security",
+      "file": "jinja2/runtime.py",
+      "line": 382,
+      "end": 382,
+      "message": "Detected explicitly unescaped content using 'Markup()'. This permits the unescaped data to include unescaped HTML which could result in cross-site scripting. Ensure this data is not externally controlled, or consider rewriting to not use 'Markup()'.",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "bandit",
+      "rule": "B704",
+      "category": "security",
+      "file": "jinja2/runtime.py",
+      "line": 769,
+      "end": 769,
+      "message": "Potential XSS with ``markupsafe.Markup`` detected. Do not use ``Markup`` on untrusted data.",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "semgrep",
+      "rule": "explicit-unescape-with-markup",
+      "category": "security",
+      "file": "jinja2/runtime.py",
+      "line": 769,
+      "end": 769,
+      "message": "Detected explicitly unescaped content using 'Markup()'. This permits the unescaped data to include unescaped HTML which could result in cross-site scripting. Ensure this data is not externally controlled, or consider rewriting to not use 'Markup()'.",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "semgrep",
+      "rule": "is-function-without-parentheses",
+      "category": "maintainability",
+      "file": "jinja2/runtime.py",
+      "line": 774,
+      "end": 774,
+      "message": "Is \"is_async\" a function or an attribute? If it is a function, you may have meant self._environment.is_async() because self._environment.is_async is always true.",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "bandit",
+      "rule": "B704",
+      "category": "security",
+      "file": "jinja2/runtime.py",
+      "line": 780,
+      "end": 780,
+      "message": "Potential XSS with ``markupsafe.Markup`` detected. Do not use ``Markup`` on untrusted data.",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "semgrep",
+      "rule": "explicit-unescape-with-markup",
+      "category": "security",
+      "file": "jinja2/runtime.py",
+      "line": 780,
+      "end": 780,
+      "message": "Detected explicitly unescaped content using 'Markup()'. This permits the unescaped data to include unescaped HTML which could result in cross-site scripting. Ensure this data is not externally controlled, or consider rewriting to not use 'Markup()'.",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "semgrep",
+      "rule": "logging-error-without-handling",
+      "category": "best-practice",
+      "file": "jinja2/runtime.py",
+      "line": 943,
+      "end": 944,
+      "message": "Errors should only be logged when handled. The code logs the error and propogates the exception, consider reducing the level to warning or info.",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "semgrep",
+      "rule": "html-magic-method",
+      "category": "security",
+      "file": "jinja2/runtime.py",
+      "line": 979,
+      "end": 980,
+      "message": "The `__html__` method indicates to the Django template engine that the value is 'safe' for rendering. This means that normal HTML escaping will not be applied to the return value. This exposes your application to cross-site scripting (XSS) vulnerabilities. If you need to render raw HTML, consider instead using `mark_safe()` which more clearly marks the intent to render raw HTML than a class with a magic method.",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "bandit",
+      "rule": "B110",
+      "category": "security",
+      "file": "jinja2/sandbox.py",
+      "line": 308,
+      "end": 309,
+      "message": "Try, Except, Pass detected.",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "semgrep",
+      "rule": "return-not-in-function",
+      "category": "maintainability",
+      "file": "jinja2/utils.py",
+      "line": 22,
+      "end": 22,
+      "message": "`return` only makes sense inside a function",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "semgrep",
+      "rule": "pass-body-range",
+      "category": "best-practice",
+      "file": "jinja2/utils.py",
+      "line": 114,
+      "end": 115,
+      "message": "`pass` is the body of for _ in iterable. Consider removing this or raise NotImplementedError() if this is a TODO",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "semgrep",
+      "rule": "unspecified-open-encoding",
+      "category": "best-practice",
+      "file": "jinja2/utils.py",
+      "line": 162,
+      "end": 162,
+      "message": "Missing 'encoding' parameter. 'open()' uses device locale encodings by default, corrupting files with special characters. Specify the encoding to ensure cross-platform support when opening files in text mode (e.g. encoding=\"utf-8\").",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "bandit",
+      "rule": "B311",
+      "category": "security",
+      "file": "jinja2/utils.py",
+      "line": 359,
+      "end": 359,
+      "message": "Standard pseudo-random generators are not suitable for security/cryptographic purposes.",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "bandit",
+      "rule": "B311",
+      "category": "security",
+      "file": "jinja2/utils.py",
+      "line": 361,
+      "end": 361,
+      "message": "Standard pseudo-random generators are not suitable for security/cryptographic purposes.",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "bandit",
+      "rule": "B311",
+      "category": "security",
+      "file": "jinja2/utils.py",
+      "line": 369,
+      "end": 369,
+      "message": "Standard pseudo-random generators are not suitable for security/cryptographic purposes.",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "bandit",
+      "rule": "B311",
+      "category": "security",
+      "file": "jinja2/utils.py",
+      "line": 374,
+      "end": 374,
+      "message": "Standard pseudo-random generators are not suitable for security/cryptographic purposes.",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "bandit",
+      "rule": "B704",
+      "category": "security",
+      "file": "jinja2/utils.py",
+      "line": 392,
+      "end": 394,
+      "message": "Potential XSS with ``markupsafe.Markup`` detected. Do not use ``Markup`` on untrusted data.",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "semgrep",
+      "rule": "explicit-unescape-with-markup",
+      "category": "security",
+      "file": "jinja2/utils.py",
+      "line": 392,
+      "end": 394,
+      "message": "Detected explicitly unescaped content using 'Markup()'. This permits the unescaped data to include unescaped HTML which could result in cross-site scripting. Ensure this data is not externally controlled, or consider rewriting to not use 'Markup()'.",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "bandit",
+      "rule": "B704",
+      "category": "security",
+      "file": "jinja2/utils.py",
+      "line": 657,
+      "end": 663,
+      "message": "Potential XSS with ``markupsafe.Markup`` detected. Do not use ``Markup`` on untrusted data.",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "semgrep",
+      "rule": "explicit-unescape-with-markup",
+      "category": "security",
+      "file": "jinja2/utils.py",
+      "line": 657,
+      "end": 663,
+      "message": "Detected explicitly unescaped content using 'Markup()'. This permits the unescaped data to include unescaped HTML which could result in cross-site scripting. Ensure this data is not externally controlled, or consider rewriting to not use 'Markup()'.",
+      "in_vulnerable_code": false
+    }
+  ]
+}

@@ -1,0 +1,839 @@
+{
+  "task": "starlette-static",
+  "vulnerable_lines": [
+    162,
+    180
+  ],
+  "findings": [
+    {
+      "tool": "semgrep",
+      "rule": "insecure-hash-algorithm-md5",
+      "category": "security",
+      "file": "starlette/_compat.py",
+      "line": 22,
+      "end": 24,
+      "message": "Detected MD5 hash algorithm which is considered insecure. MD5 is not collision resistant and is therefore not suitable as a cryptographic signature. Use SHA256 or SHA3 instead.",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "bandit",
+      "rule": "B324",
+      "category": "security",
+      "file": "starlette/_compat.py",
+      "line": 29,
+      "end": 29,
+      "message": "Use of weak MD5 hash for security. Consider usedforsecurity=False",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "semgrep",
+      "rule": "insecure-hash-algorithm-md5",
+      "category": "security",
+      "file": "starlette/_compat.py",
+      "line": 29,
+      "end": 29,
+      "message": "Detected MD5 hash algorithm which is considered insecure. MD5 is not collision resistant and is therefore not suitable as a cryptographic signature. Use SHA256 or SHA3 instead.",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "bandit",
+      "rule": "B101",
+      "category": "security",
+      "file": "starlette/applications.py",
+      "line": 67,
+      "end": 69,
+      "message": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "bandit",
+      "rule": "B101",
+      "category": "security",
+      "file": "starlette/applications.py",
+      "line": 253,
+      "end": 255,
+      "message": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "bandit",
+      "rule": "B101",
+      "category": "security",
+      "file": "starlette/authentication.py",
+      "line": 49,
+      "end": 49,
+      "message": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "bandit",
+      "rule": "B101",
+      "category": "security",
+      "file": "starlette/authentication.py",
+      "line": 65,
+      "end": 65,
+      "message": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "bandit",
+      "rule": "B101",
+      "category": "security",
+      "file": "starlette/authentication.py",
+      "line": 85,
+      "end": 85,
+      "message": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "semgrep",
+      "rule": "is-function-without-parentheses",
+      "category": "maintainability",
+      "file": "starlette/background.py",
+      "line": 22,
+      "end": 22,
+      "message": "Is \"is_async\" a function or an attribute? If it is a function, you may have meant self.is_async() because self.is_async is always true.",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "semgrep",
+      "rule": "is-function-without-parentheses",
+      "category": "maintainability",
+      "file": "starlette/background.py",
+      "line": 25,
+      "end": 25,
+      "message": "Is \"is_async\" a function or an attribute? If it is a function, you may have meant self.is_async() because self.is_async is always true.",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "semgrep",
+      "rule": "unspecified-open-encoding",
+      "category": "best-practice",
+      "file": "starlette/config.py",
+      "line": 121,
+      "end": 121,
+      "message": "Missing 'encoding' parameter. 'open()' uses device locale encodings by default, corrupting files with special characters. Specify the encoding to ensure cross-platform support when opening files in text mode (e.g. encoding=\"utf-8\").",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "bandit",
+      "rule": "B101",
+      "category": "security",
+      "file": "starlette/convertors.py",
+      "line": 26,
+      "end": 26,
+      "message": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "bandit",
+      "rule": "B101",
+      "category": "security",
+      "file": "starlette/convertors.py",
+      "line": 27,
+      "end": 27,
+      "message": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "bandit",
+      "rule": "B101",
+      "category": "security",
+      "file": "starlette/convertors.py",
+      "line": 49,
+      "end": 49,
+      "message": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "bandit",
+      "rule": "B101",
+      "category": "security",
+      "file": "starlette/convertors.py",
+      "line": 61,
+      "end": 61,
+      "message": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "bandit",
+      "rule": "B101",
+      "category": "security",
+      "file": "starlette/convertors.py",
+      "line": 62,
+      "end": 62,
+      "message": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "bandit",
+      "rule": "B101",
+      "category": "security",
+      "file": "starlette/convertors.py",
+      "line": 63,
+      "end": 63,
+      "message": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "bandit",
+      "rule": "B101",
+      "category": "security",
+      "file": "starlette/datastructures.py",
+      "line": 30,
+      "end": 30,
+      "message": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "bandit",
+      "rule": "B101",
+      "category": "security",
+      "file": "starlette/datastructures.py",
+      "line": 31,
+      "end": 31,
+      "message": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "bandit",
+      "rule": "B101",
+      "category": "security",
+      "file": "starlette/datastructures.py",
+      "line": 58,
+      "end": 58,
+      "message": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "bandit",
+      "rule": "B106",
+      "category": "security",
+      "file": "starlette/datastructures.py",
+      "line": 172,
+      "end": 172,
+      "message": "Possible hardcoded password: '********'",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "bandit",
+      "rule": "B101",
+      "category": "security",
+      "file": "starlette/datastructures.py",
+      "line": 183,
+      "end": 183,
+      "message": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "semgrep",
+      "rule": "is-function-without-parentheses",
+      "category": "maintainability",
+      "file": "starlette/datastructures.py",
+      "line": 197,
+      "end": 197,
+      "message": "Is \"is_secure\" a function or an attribute? If it is a function, you may have meant base_url.is_secure() because base_url.is_secure is always true.",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "bandit",
+      "rule": "B101",
+      "category": "security",
+      "file": "starlette/datastructures.py",
+      "line": 266,
+      "end": 266,
+      "message": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "bandit",
+      "rule": "B101",
+      "category": "security",
+      "file": "starlette/datastructures.py",
+      "line": 408,
+      "end": 408,
+      "message": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "bandit",
+      "rule": "B101",
+      "category": "security",
+      "file": "starlette/datastructures.py",
+      "line": 522,
+      "end": 522,
+      "message": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "bandit",
+      "rule": "B101",
+      "category": "security",
+      "file": "starlette/datastructures.py",
+      "line": 523,
+      "end": 523,
+      "message": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "bandit",
+      "rule": "B101",
+      "category": "security",
+      "file": "starlette/datastructures.py",
+      "line": 529,
+      "end": 529,
+      "message": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "bandit",
+      "rule": "B101",
+      "category": "security",
+      "file": "starlette/endpoints.py",
+      "line": 16,
+      "end": 16,
+      "message": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "bandit",
+      "rule": "B101",
+      "category": "security",
+      "file": "starlette/endpoints.py",
+      "line": 62,
+      "end": 62,
+      "message": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "bandit",
+      "rule": "B101",
+      "category": "security",
+      "file": "starlette/endpoints.py",
+      "line": 119,
+      "end": 121,
+      "message": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "bandit",
+      "rule": "B101",
+      "category": "security",
+      "file": "starlette/formparsers.py",
+      "line": 50,
+      "end": 52,
+      "message": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "bandit",
+      "rule": "B101",
+      "category": "security",
+      "file": "starlette/formparsers.py",
+      "line": 129,
+      "end": 131,
+      "message": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "semgrep",
+      "rule": "open-never-closed",
+      "category": "best-practice",
+      "file": "starlette/formparsers.py",
+      "line": 207,
+      "end": 207,
+      "message": "file object opened without corresponding close",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "bandit",
+      "rule": "B101",
+      "category": "security",
+      "file": "starlette/formparsers.py",
+      "line": 262,
+      "end": 262,
+      "message": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "bandit",
+      "rule": "B101",
+      "category": "security",
+      "file": "starlette/formparsers.py",
+      "line": 265,
+      "end": 265,
+      "message": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "semgrep",
+      "rule": "useless-inner-function",
+      "category": "maintainability",
+      "file": "starlette/middleware/base.py",
+      "line": 31,
+      "end": 104,
+      "message": "function `call_next` is defined inside a function but never used",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "semgrep",
+      "rule": "useless-inner-function",
+      "category": "maintainability",
+      "file": "starlette/middleware/base.py",
+      "line": 35,
+      "end": 52,
+      "message": "function `receive_or_disconnect` is defined inside a function but never used",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "semgrep",
+      "rule": "useless-inner-function",
+      "category": "maintainability",
+      "file": "starlette/middleware/base.py",
+      "line": 58,
+      "end": 63,
+      "message": "function `send_no_error` is defined inside a function but never used",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "bandit",
+      "rule": "B101",
+      "category": "security",
+      "file": "starlette/middleware/base.py",
+      "line": 87,
+      "end": 87,
+      "message": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "bandit",
+      "rule": "B101",
+      "category": "security",
+      "file": "starlette/middleware/base.py",
+      "line": 92,
+      "end": 92,
+      "message": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "bandit",
+      "rule": "B101",
+      "category": "security",
+      "file": "starlette/middleware/exceptions.py",
+      "line": 42,
+      "end": 42,
+      "message": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "bandit",
+      "rule": "B101",
+      "category": "security",
+      "file": "starlette/middleware/trustedhost.py",
+      "line": 21,
+      "end": 21,
+      "message": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "bandit",
+      "rule": "B101",
+      "category": "security",
+      "file": "starlette/middleware/trustedhost.py",
+      "line": 23,
+      "end": 23,
+      "message": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "bandit",
+      "rule": "B101",
+      "category": "security",
+      "file": "starlette/middleware/wsgi.py",
+      "line": 69,
+      "end": 69,
+      "message": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "bandit",
+      "rule": "B101",
+      "category": "security",
+      "file": "starlette/requests.py",
+      "line": 70,
+      "end": 70,
+      "message": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "bandit",
+      "rule": "B101",
+      "category": "security",
+      "file": "starlette/requests.py",
+      "line": 147,
+      "end": 149,
+      "message": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "bandit",
+      "rule": "B101",
+      "category": "security",
+      "file": "starlette/requests.py",
+      "line": 154,
+      "end": 156,
+      "message": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "bandit",
+      "rule": "B101",
+      "category": "security",
+      "file": "starlette/requests.py",
+      "line": 161,
+      "end": 163,
+      "message": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "bandit",
+      "rule": "B101",
+      "category": "security",
+      "file": "starlette/requests.py",
+      "line": 197,
+      "end": 197,
+      "message": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "bandit",
+      "rule": "B101",
+      "category": "security",
+      "file": "starlette/requests.py",
+      "line": 254,
+      "end": 256,
+      "message": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "bandit",
+      "rule": "B101",
+      "category": "security",
+      "file": "starlette/responses.py",
+      "line": 134,
+      "end": 138,
+      "message": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "bandit",
+      "rule": "B101",
+      "category": "security",
+      "file": "starlette/routing.py",
+      "line": 134,
+      "end": 136,
+      "message": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "bandit",
+      "rule": "B101",
+      "category": "security",
+      "file": "starlette/routing.py",
+      "line": 209,
+      "end": 209,
+      "message": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "bandit",
+      "rule": "B101",
+      "category": "security",
+      "file": "starlette/routing.py",
+      "line": 262,
+      "end": 262,
+      "message": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "bandit",
+      "rule": "B101",
+      "category": "security",
+      "file": "starlette/routing.py",
+      "line": 297,
+      "end": 297,
+      "message": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "bandit",
+      "rule": "B101",
+      "category": "security",
+      "file": "starlette/routing.py",
+      "line": 337,
+      "end": 337,
+      "message": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "bandit",
+      "rule": "B101",
+      "category": "security",
+      "file": "starlette/routing.py",
+      "line": 364,
+      "end": 364,
+      "message": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "bandit",
+      "rule": "B101",
+      "category": "security",
+      "file": "starlette/routing.py",
+      "line": 365,
+      "end": 367,
+      "message": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "bandit",
+      "rule": "B101",
+      "category": "security",
+      "file": "starlette/routing.py",
+      "line": 462,
+      "end": 462,
+      "message": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "bandit",
+      "rule": "B101",
+      "category": "security",
+      "file": "starlette/routing.py",
+      "line": 701,
+      "end": 701,
+      "message": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "bandit",
+      "rule": "B101",
+      "category": "security",
+      "file": "starlette/routing.py",
+      "line": 844,
+      "end": 844,
+      "message": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "bandit",
+      "rule": "B101",
+      "category": "security",
+      "file": "starlette/schemas.py",
+      "line": 19,
+      "end": 19,
+      "message": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "bandit",
+      "rule": "B101",
+      "category": "security",
+      "file": "starlette/schemas.py",
+      "line": 20,
+      "end": 22,
+      "message": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "bandit",
+      "rule": "B101",
+      "category": "security",
+      "file": "starlette/schemas.py",
+      "line": 103,
+      "end": 103,
+      "message": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "bandit",
+      "rule": "B101",
+      "category": "security",
+      "file": "starlette/staticfiles.py",
+      "line": 80,
+      "end": 80,
+      "message": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "bandit",
+      "rule": "B101",
+      "category": "security",
+      "file": "starlette/staticfiles.py",
+      "line": 81,
+      "end": 81,
+      "message": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "bandit",
+      "rule": "B101",
+      "category": "security",
+      "file": "starlette/staticfiles.py",
+      "line": 85,
+      "end": 87,
+      "message": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "bandit",
+      "rule": "B101",
+      "category": "security",
+      "file": "starlette/staticfiles.py",
+      "line": 96,
+      "end": 96,
+      "message": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "bandit",
+      "rule": "B101",
+      "category": "security",
+      "file": "starlette/templating.py",
+      "line": 73,
+      "end": 73,
+      "message": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "bandit",
+      "rule": "B701",
+      "category": "security",
+      "file": "starlette/templating.py",
+      "line": 89,
+      "end": 89,
+      "message": "By default, jinja2 sets autoescape to False. Consider using autoescape=True or use the select_autoescape function to mitigate XSS vulnerabilities.",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "semgrep",
+      "rule": "direct-use-of-jinja2",
+      "category": "security",
+      "file": "starlette/templating.py",
+      "line": 89,
+      "end": 89,
+      "message": "Detected direct use of jinja2. If not done properly, this may bypass HTML escaping which opens up the application to cross-site scripting (XSS) vulnerabilities. Prefer using the Flask method 'render_template()' and templates with a '.html' extension in order to prevent XSS.",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "semgrep",
+      "rule": "missing-autoescape-disabled",
+      "category": "security",
+      "file": "starlette/templating.py",
+      "line": 89,
+      "end": 89,
+      "message": "Detected a Jinja2 environment without autoescaping. Jinja2 does not autoescape by default. This is dangerous if you are rendering to a browser because this allows for cross-site scripting (XSS) attacks. If you are in a web context, enable autoescaping by setting 'autoescape=True.' You may also consider using 'jinja2.select_autoescape()' to only enable automatic escaping for certain file extensions.",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "bandit",
+      "rule": "B101",
+      "category": "security",
+      "file": "starlette/testclient.py",
+      "line": 147,
+      "end": 147,
+      "message": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "bandit",
+      "rule": "B101",
+      "category": "security",
+      "file": "starlette/testclient.py",
+      "line": 174,
+      "end": 174,
+      "message": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "bandit",
+      "rule": "B101",
+      "category": "security",
+      "file": "starlette/testclient.py",
+      "line": 309,
+      "end": 311,
+      "message": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "bandit",
+      "rule": "B101",
+      "category": "security",
+      "file": "starlette/testclient.py",
+      "line": 319,
+      "end": 321,
+      "message": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "bandit",
+      "rule": "B101",
+      "category": "security",
+      "file": "starlette/testclient.py",
+      "line": 322,
+      "end": 324,
+      "message": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "bandit",
+      "rule": "B101",
+      "category": "security",
+      "file": "starlette/testclient.py",
+      "line": 345,
+      "end": 345,
+      "message": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "bandit",
+      "rule": "B101",
+      "category": "security",
+      "file": "starlette/testclient.py",
+      "line": 775,
+      "end": 778,
+      "message": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "semgrep",
+      "rule": "useless-inner-function",
+      "category": "maintainability",
+      "file": "starlette/testclient.py",
+      "line": 783,
+      "end": 787,
+      "message": "function `receive` is defined inside a function but never used",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "bandit",
+      "rule": "B101",
+      "category": "security",
+      "file": "starlette/testclient.py",
+      "line": 792,
+      "end": 795,
+      "message": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "bandit",
+      "rule": "B101",
+      "category": "security",
+      "file": "starlette/websockets.py",
+      "line": 24,
+      "end": 24,
+      "message": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "in_vulnerable_code": false
+    }
+  ]
+}

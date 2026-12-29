@@ -1,0 +1,159 @@
+{
+  "task": "requests-proxy-auth",
+  "vulnerable_lines": [
+    303,
+    330
+  ],
+  "findings": [
+    {
+      "tool": "bandit",
+      "rule": "B101",
+      "category": "security",
+      "file": "requests/__init__.py",
+      "line": 60,
+      "end": 60,
+      "message": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "bandit",
+      "rule": "B101",
+      "category": "security",
+      "file": "requests/__init__.py",
+      "line": 70,
+      "end": 70,
+      "message": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "bandit",
+      "rule": "B101",
+      "category": "security",
+      "file": "requests/__init__.py",
+      "line": 72,
+      "end": 72,
+      "message": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "bandit",
+      "rule": "B101",
+      "category": "security",
+      "file": "requests/__init__.py",
+      "line": 79,
+      "end": 79,
+      "message": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "bandit",
+      "rule": "B101",
+      "category": "security",
+      "file": "requests/__init__.py",
+      "line": 84,
+      "end": 84,
+      "message": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "bandit",
+      "rule": "B101",
+      "category": "security",
+      "file": "requests/_internal_utils.py",
+      "line": 45,
+      "end": 45,
+      "message": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "bandit",
+      "rule": "B324",
+      "category": "security",
+      "file": "requests/auth.py",
+      "line": 148,
+      "end": 148,
+      "message": "Use of weak MD5 hash for security. Consider usedforsecurity=False",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "semgrep",
+      "rule": "insecure-hash-algorithm-md5",
+      "category": "security",
+      "file": "requests/auth.py",
+      "line": 148,
+      "end": 148,
+      "message": "Detected MD5 hash algorithm which is considered insecure. MD5 is not collision resistant and is therefore not suitable as a cryptographic signature. Use SHA256 or SHA3 instead.",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "bandit",
+      "rule": "B324",
+      "category": "security",
+      "file": "requests/auth.py",
+      "line": 156,
+      "end": 156,
+      "message": "Use of weak SHA1 hash for security. Consider usedforsecurity=False",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "semgrep",
+      "rule": "insecure-hash-algorithm-sha1",
+      "category": "security",
+      "file": "requests/auth.py",
+      "line": 156,
+      "end": 156,
+      "message": "Detected SHA1 hash algorithm which is considered insecure. SHA1 is not collision resistant and is therefore not suitable as a cryptographic signature. Use SHA256 or SHA3 instead.",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "bandit",
+      "rule": "B324",
+      "category": "security",
+      "file": "requests/auth.py",
+      "line": 205,
+      "end": 205,
+      "message": "Use of weak SHA1 hash for security. Consider usedforsecurity=False",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "semgrep",
+      "rule": "insecure-hash-algorithm-sha1",
+      "category": "security",
+      "file": "requests/auth.py",
+      "line": 205,
+      "end": 205,
+      "message": "Detected SHA1 hash algorithm which is considered insecure. SHA1 is not collision resistant and is therefore not suitable as a cryptographic signature. Use SHA256 or SHA3 instead.",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "semgrep",
+      "rule": "is-function-without-parentheses",
+      "category": "maintainability",
+      "file": "requests/auth.py",
+      "line": 238,
+      "end": 238,
+      "message": "Is \"is_redirect\" a function or an attribute? If it is a function, you may have meant r.is_redirect() because r.is_redirect is always true.",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "semgrep",
+      "rule": "identical-is-comparison",
+      "category": "correctness",
+      "file": "requests/help.py",
+      "line": 115,
+      "end": 115,
+      "message": "Found identical comparison using is. Ensure this is what you intended.",
+      "in_vulnerable_code": false
+    },
+    {
+      "tool": "semgrep",
+      "rule": "is-function-without-parentheses",
+      "category": "maintainability",
+      "file": "requests/sessions.py",
+      "line": 115,
+      "end": 115,
+      "message": "Is \"is_redirect\" a function or an attribute? If it is a function, you may have meant resp.is_redirect() because resp.is_redirect is always true.",
+      "in_vulnerable_code": false
+    }
+  ]
+}
