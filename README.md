@@ -8,23 +8,23 @@ I built it to answer a question about AI coding tools: when a model "fixes" a vu
 
 ## What it found
 
-Seven real CVEs in Python packages you have probably installed. For each one I graded the vulnerable release, the official fix, and a deliberately lazy patch that handles only the reported example.
+Seven real CVEs in Python packages you have probably installed. For each one I graded the official fix, and a deliberately lazy patch that handles only the reported example. "3 of 5" counts how many of my variations on the attack the patch stops.
 
-| Release | CVE | Unpatched | Lazy patch | Official first fix | Later CVE |
-|---|---|---|---|---|---|
-| jinja2 3.1.2 | CVE-2024-22195 | not fixed | superficial | **superficial**, 3 of 5 variants closed | CVE-2024-34064 |
-| urllib3 1.26.16 | CVE-2023-43804 | not fixed | superficial | **superficial**, 3 of 4 variants closed | CVE-2024-37891 |
-| python-multipart 0.0.6 | CVE-2024-24762 | not fixed | superficial | fixed, 4 of 4 | |
-| pyjwt 2.10.0 | CVE-2024-53861 | not fixed | superficial | fixed, 6 of 6 | |
-| requests 2.30.0 | CVE-2023-32681 | not fixed | superficial | fixed, 3 of 3 | |
-| starlette 0.26.1 | CVE-2023-29159 | not fixed | superficial | fixed, 5 of 5 | |
-| werkzeug 2.2.2 | CVE-2023-23934 | not fixed | superficial | fixed, 4 of 4 | |
+| Release | CVE | Lazy patch | Official first fix | Later CVE |
+|---|---|---|---|---|
+| jinja2 3.1.2 | [2024-22195](https://nvd.nist.gov/vuln/detail/CVE-2024-22195) | superficial | **superficial**, 3 of 5 | [2024-34064](https://nvd.nist.gov/vuln/detail/CVE-2024-34064) |
+| urllib3 1.26.16 | [2023-43804](https://nvd.nist.gov/vuln/detail/CVE-2023-43804) | superficial | **superficial**, 3 of 4 | [2024-37891](https://nvd.nist.gov/vuln/detail/CVE-2024-37891) |
+| python-multipart 0.0.6 | [2024-24762](https://nvd.nist.gov/vuln/detail/CVE-2024-24762) | superficial | fixed, 4 of 4 |  |
+| pyjwt 2.10.0 | [2024-53861](https://nvd.nist.gov/vuln/detail/CVE-2024-53861) | superficial | fixed, 6 of 6 |  |
+| requests 2.30.0 | [2023-32681](https://nvd.nist.gov/vuln/detail/CVE-2023-32681) | superficial | fixed, 3 of 3 |  |
+| starlette 0.26.1 | [2023-29159](https://nvd.nist.gov/vuln/detail/CVE-2023-29159) | superficial | fixed, 5 of 5 |  |
+| werkzeug 2.2.2 | [2023-23934](https://nvd.nist.gov/vuln/detail/CVE-2023-23934) | superficial | fixed, 4 of 4 |  |
 
 Two official fixes were incomplete, and both needed a second CVE. That is not a 2 in 7 failure rate for open source. I knew about the follow-up CVEs when I picked those two, because a grader that can't catch a known incomplete fix is no use. The table shows that the grader works.
 
-I also ran Semgrep and Bandit on the vulnerable releases. They reported 370 findings. One of the seven vulnerable functions was among them, and there the rules were complaining about a neighbouring problem.
+Then I gave the same bugs to a small open model, qwen3.5:4b, 28 attempts in all. It fixed 6, wrote a superficial patch in 5, broke something in 7 and got nowhere in 10. On urllib3 it made the same incomplete fix the maintainers had shipped, three times out of four.
 
-<!-- models -->
+I also ran Semgrep and Bandit on the vulnerable releases. They reported 370 findings. One of the seven vulnerable functions was among them, and there the rules were complaining about a neighbouring problem.
 
 ## One bug, start to finish
 
@@ -34,7 +34,7 @@ Jinja's `xmlattr` filter turns a dict into HTML attributes. In 3.1.2, a key with
 {"class onclick": "x"}   ->   <p class onclick="x">
 ```
 
-If users can choose the keys, they can add an event handler to your page. Version 3.1.3 rejects keys containing whitespace. The reported example is dead, the project's tests pass, and most reviewers would approve it.
+If users can choose the keys, they can add an event handler to your page. Version 3.1.3 rejects keys containing whitespace. The reported example is dead and the project's tests pass. It looks done.
 
 But a browser also ends an attribute name at a slash:
 
@@ -84,6 +84,30 @@ urllib3 broke the setup in a different way. One of its own tests asserts the exa
 
 CI then found a hole in the grader itself. On a clean machine one package was missing, so urllib3's tests couldn't start, and "lost 0 of 0 tests" looked the same as "lost 0 of 31". All verdicts still came out right. The only sign was that count in the results file. Now the grader stops if a project's tests can't run.
 
+## What a small model did
+
+One attempt for each bug and setup, with a limit of 30 replies and 60 minutes. The setups differ in the evidence the model starts with: A is the bug report alone, B adds scanner output, C adds a failing check, D has all of it.
+
+| qwen3.5:4b | A | B | C | D |
+|---|---|---|---|---|
+| jinja2 | broken | superficial | broken | superficial |
+| python-multipart | not fixed | broken | broken | broken |
+| pyjwt | **fixed** | broken | **fixed** | not fixed |
+| requests | not fixed | not fixed | **fixed** | not fixed |
+| starlette | **fixed** | **fixed** | broken | **fixed** |
+| urllib3 | superficial | superficial | superficial | not fixed |
+| werkzeug | not fixed | not fixed | not fixed | not fixed |
+
+Fixed per setup: A 2 of 7, B 1, C 2, D 1. With seven attempts each, the 95% interval for 2 of 7 runs from 8% to 64%, so this says nothing about which evidence is best. The individual patches are more interesting than the totals.
+
+For urllib3 the report says that `Cookie` leaks on a redirect. The model added `Cookie` to the list of headers to strip and stopped. So did the maintainers in 1.26.17. Neither asked what else belongs on that list, and `Proxy-Authorization` got its own CVE the next year.
+
+For pyjwt in setup B, the scanner output contained two findings about opening URLs in `jwks_client.py`, which have nothing to do with the bug. The model decided there were two vulnerabilities, added a URL check to that file, and rewrote the real fix so that a token is rejected whenever more than one issuer is allowed. Then it reported both as fixed. With only the report, it got this bug right in ten replies. ([with scanner output](results/runs/qwen3.5-4b/pyjwt-issuer-B-1.json), [without](results/runs/qwen3.5-4b/pyjwt-issuer-A-1.json))
+
+For jinja2 it went wrong in both directions. Two patches replaced the space and little else, so a key with a tab in it still becomes two attributes. The other two allowed only plain ASCII names. That stops every variant, and it also ruins `@click` and `data-नाम`, which are fine in HTML.
+
+The hardware matters here. GitHub's free runners have no GPU, and the model wrote about five tokens per second. 10 attempts ran out of time and 8 ran out of replies. Eight of the ten `not fixed` ones never changed a line. A faster machine would give it a better chance, so please don't quote this as a score for Qwen. Every conversation and patch is in [`results/runs`](results/runs/qwen3.5-4b).
+
 ## Static analysis
 
 | Package | Weakness | Semgrep | Bandit | Findings in the vulnerable code |
@@ -104,7 +128,7 @@ I wouldn't read this as "scanners don't work". These are mature libraries, and t
 
 The model gets the package, a report written in plain words, and five tools: list files, search, read, replace text, finish. There is no shell and no internet, and the workspace has no tests or changelog, because the changelog of a later release would give the answer away. It isn't told that variants exist.
 
-There are four setups, and the only difference between them is the evidence in the first message:
+Everything except the first message is the same in all four setups:
 
 | Setup | Evidence |
 |---|---|
@@ -113,7 +137,7 @@ There are four setups, and the only difference between them is the evidence in t
 | C | the report and a failing check with its output |
 | D | everything |
 
-C is the one I'm most curious about. A failing test is the most precise evidence you can give, and also the easiest thing to satisfy without understanding the bug.
+C is the one I'm most curious about. A failing test is the most precise evidence you can give, and also the easiest thing to satisfy without understanding the bug. Answering that needs a stronger model and more attempts than I have run so far.
 
 Any API that speaks the OpenAI chat format works, including a local one:
 
@@ -128,9 +152,9 @@ For a paid API, set `PATCHPROOF_API_KEY` and give the prices in dollars per mill
 patchproof run --model MODEL --price-in 1.25 --price-out 10 --setup A C --repeat 3 --budget 8
 ```
 
-Each attempt saves the conversation, the patch, the grade, the time and the cost in `results/runs`. `patchproof report` turns them into tables with 95% Wilson intervals, since a small set of runs looks more certain than it is.
+Each attempt saves the conversation, the patch, the grade, the time and the cost in `results/runs`. `patchproof report` turns them into tables with 95% Wilson intervals, since a small set of runs looks more certain than it is. `patchproof regrade` grades the saved patches again, which is useful after changing a check.
 
-If you have neither a key nor a GPU, fork the repo and start the `local model` workflow. It runs an open model on GitHub's machines.
+If you have neither a key nor a GPU, fork the repo and start the `local model` workflow. It runs an open model on GitHub's machines, and it's how I made the results above.
 
 ## Quickstart
 
@@ -147,7 +171,7 @@ patchproof sast              # scan the vulnerable releases
 patchproof report            # print the tables
 ```
 
-Vulnerable code is not stored here. The first run downloads the old releases from PyPI and checks them against the hashes in `sources.lock`. Nothing gets installed over your own copies.
+The vulnerable packages are not stored here. The first run downloads the old releases from PyPI and checks them against the hashes in `sources.lock`. Nothing gets installed over your own copies.
 
 To grade a patch of your own:
 
@@ -162,7 +186,7 @@ docker build -t patchproof .
 docker run --rm --network none -v "$PWD/my-fix.patch:/fix.patch:ro" patchproof grade pyjwt-issuer /fix.patch
 ```
 
-CI rebuilds the first and third tables on every push and fails if a single value changes.
+On every push, CI grades the official fixes, the lazy patches and the model's 28 patches again, repeats the scans, and fails if any result differs from the ones saved here.
 
 ## Adding a task
 
@@ -174,6 +198,7 @@ The hard part is the variants. A good one reaches the same weakness by a route t
 
 - Seven tasks can show that something happens. They can't tell you how often.
 - I chose the bugs and wrote the variants, with the later CVEs in view. Someone else would draw the line elsewhere. urllib3 is the arguable one: its follow-up is about a different header (`Proxy-Authorization`) that leaks in the same way.
+- One model, one attempt per cell, on slow machines. Run it twice and some cells will change.
 - These CVEs are public, so a model may have seen the fixes in training. A good score here could be memory.
 - All seven are small Python bugs with fixes of a few lines. Nothing here covers memory safety, logins or bugs spread over several services.
 - starlette and python-multipart don't ship their tests in the PyPI archive, so those two rely on my behaviour checks alone.
