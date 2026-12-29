@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 162" width="720" height="162" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+<title>What qwen3.5:4b did in 28 attempts</title>
+<text x="0" y="18" fill="#efefef" font-size="16" text-anchor="start" font-weight="600">What qwen3.5:4b did in 28 attempts</text>
+<text x="138" y="55.5" fill="#efefef" font-size="13" text-anchor="end" font-weight="400">fixed</text>
+<path fill="#338ced" d="M150 44h302.0a4 4 0 0 1 4 4v6a4 4 0 0 1-4 4H150z"/>
+<text x="464" y="55.5" fill="#9c9c9c" font-size="12" text-anchor="start" font-weight="400">6</text>
+<text x="138" y="85.5" fill="#efefef" font-size="13" text-anchor="end" font-weight="400">superficial</text>
+<path fill="#338ced" d="M150 74h251.0a4 4 0 0 1 4 4v6a4 4 0 0 1-4 4H150z"/>
+<text x="413" y="85.5" fill="#9c9c9c" font-size="12" text-anchor="start" font-weight="400">5</text>
+<text x="138" y="115.5" fill="#efefef" font-size="13" text-anchor="end" font-weight="400">broken</text>
+<path fill="#338ced" d="M150 104h353.0a4 4 0 0 1 4 4v6a4 4 0 0 1-4 4H150z"/>
+<text x="515" y="115.5" fill="#9c9c9c" font-size="12" text-anchor="start" font-weight="400">7</text>
+<text x="138" y="145.5" fill="#efefef" font-size="13" text-anchor="end" font-weight="400">not fixed</text>
+<path fill="#338ced" d="M150 134h506.0a4 4 0 0 1 4 4v6a4 4 0 0 1-4 4H150z"/>
+<text x="668" y="145.5" fill="#9c9c9c" font-size="12" text-anchor="start" font-weight="400">10</text>
+<path d="M149.5 38V154" stroke="#3a3a3a"/>
+</svg>

@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 386" width="720" height="386" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+<title>Variations of the attack that each patch stops</title>
+<text x="0" y="18" fill="#efefef" font-size="16" text-anchor="start" font-weight="600">Variations of the attack that each patch stops</text>
+<rect x="0" y="34" width="12" height="12" rx="3" fill="#338ced"/>
+<text x="18" y="44" fill="#9c9c9c" font-size="13" text-anchor="start" font-weight="400">official first fix</text>
+<rect x="166" y="34" width="12" height="12" rx="3" fill="#e76624"/>
+<text x="184" y="44" fill="#9c9c9c" font-size="13" text-anchor="start" font-weight="400">lazy patch, blocks only the reported example</text>
+<text x="138" y="85.5" fill="#efefef" font-size="13" text-anchor="end" font-weight="400">jinja2</text>
+<path fill="#338ced" d="M150 66h302.0a4 4 0 0 1 4 4v6a4 4 0 0 1-4 4H150z"/>
+<text x="464" y="77.5" fill="#9c9c9c" font-size="12" text-anchor="start" font-weight="400">60%</text>
+<text x="158" y="93.5" fill="#9c9c9c" font-size="12" text-anchor="start" font-weight="400">0%</text>
+<text x="138" y="131.5" fill="#efefef" font-size="13" text-anchor="end" font-weight="400">python-multipart</text>
+<path fill="#338ced" d="M150 112h506.0a4 4 0 0 1 4 4v6a4 4 0 0 1-4 4H150z"/>
+<text x="668" y="123.5" fill="#9c9c9c" font-size="12" text-anchor="start" font-weight="400">100%</text>
+<text x="158" y="139.5" fill="#9c9c9c" font-size="12" text-anchor="start" font-weight="400">0%</text>
+<text x="138" y="177.5" fill="#efefef" font-size="13" text-anchor="end" font-weight="400">pyjwt</text>
+<path fill="#338ced" d="M150 158h506.0a4 4 0 0 1 4 4v6a4 4 0 0 1-4 4H150z"/>
+<text x="668" y="169.5" fill="#9c9c9c" font-size="12" text-anchor="start" font-weight="400">100%</text>
+<text x="158" y="185.5" fill="#9c9c9c" font-size="12" text-anchor="start" font-weight="400">0%</text>
+<text x="138" y="223.5" fill="#efefef" font-size="13" text-anchor="end" font-weight="400">requests</text>
+<path fill="#338ced" d="M150 204h506.0a4 4 0 0 1 4 4v6a4 4 0 0 1-4 4H150z"/>
+<text x="668" y="215.5" fill="#9c9c9c" font-size="12" text-anchor="start" font-weight="400">100%</text>
+<path fill="#e76624" d="M150 220h336.0a4 4 0 0 1 4 4v6a4 4 0 0 1-4 4H150z"/>
+<text x="498" y="231.5" fill="#9c9c9c" font-size="12" text-anchor="start" font-weight="400">67%</text>
+<text x="138" y="269.5" fill="#efefef" font-size="13" text-anchor="end" font-weight="400">starlette</text>
+<path fill="#338ced" d="M150 250h506.0a4 4 0 0 1 4 4v6a4 4 0 0 1-4 4H150z"/>
+<text x="668" y="261.5" fill="#9c9c9c" font-size="12" text-anchor="start" font-weight="400">100%</text>
+<path fill="#e76624" d="M150 266h98.0a4 4 0 0 1 4 4v6a4 4 0 0 1-4 4H150z"/>
+<text x="260" y="277.5" fill="#9c9c9c" font-size="12" text-anchor="start" font-weight="400">20%</text>
+<text x="138" y="315.5" fill="#efefef" font-size="13" text-anchor="end" font-weight="400">urllib3</text>
+<path fill="#338ced" d="M150 296h378.5a4 4 0 0 1 4 4v6a4 4 0 0 1-4 4H150z"/>
+<text x="540.5" y="307.5" fill="#9c9c9c" font-size="12" text-anchor="start" font-weight="400">75%</text>
+<path fill="#e76624" d="M150 312h378.5a4 4 0 0 1 4 4v6a4 4 0 0 1-4 4H150z"/>
+<text x="540.5" y="323.5" fill="#9c9c9c" font-size="12" text-anchor="start" font-weight="400">75%</text>
+<text x="138" y="361.5" fill="#efefef" font-size="13" text-anchor="end" font-weight="400">werkzeug</text>
+<path fill="#338ced" d="M150 342h506.0a4 4 0 0 1 4 4v6a4 4 0 0 1-4 4H150z"/>
+<text x="668" y="353.5" fill="#9c9c9c" font-size="12" text-anchor="start" font-weight="400">100%</text>
+<text x="158" y="369.5" fill="#9c9c9c" font-size="12" text-anchor="start" font-weight="400">0%</text>
+<path d="M149.5 60V378" stroke="#3a3a3a"/>
+</svg>

@@ -102,6 +102,14 @@ def regrade(args) -> int:
     return 0
 
 
+def charts(args) -> int:
+    from .charts import draw
+
+    for path in draw(RESULTS / "charts"):
+        print(path)
+    return 0
+
+
 def show(args) -> int:
     print(
         "## Grader\n",
@@ -131,6 +139,7 @@ def main(argv: list[str] | None = None) -> int:
     command("validate", validate, "check the grader against patches whose answer is known")
     command("sast", sast, "scan the vulnerable releases with Semgrep and Bandit")
     command("regrade", regrade, "grade the saved patches of earlier model runs again", tasks=False)
+    command("charts", charts, "draw the bar charts from the saved results", tasks=False)
     command("report", show, "print the result tables", tasks=False)
 
     sub = command("grade", grade, "grade a patch file", tasks=False)
