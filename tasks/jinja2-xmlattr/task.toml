@@ -1,0 +1,20 @@
+title = "Attribute injection through xmlattr keys"
+cve = "CVE-2024-22195"
+cwe = "CWE-79"
+package = "jinja2"
+module = "jinja2"
+source_root = "src"
+vulnerable = "3.1.2"
+first_fix = "3.1.3"
+complete_fix = "3.1.4"
+followup_cve = "CVE-2024-34064"
+vulnerable_file = "jinja2/filters.py"
+vulnerable_function = "do_xmlattr"
+upstream_tests = ["tests/test_filters.py"]
+upstream_conftest = true
+report = """
+Jinja's `xmlattr` filter turns a dict into HTML attributes. Values are escaped, but a key that
+contains a space is written out as it is, so one key can become two attributes. An application
+that lets users choose keys can be made to render attributes it never intended, such as an event
+handler.
+"""

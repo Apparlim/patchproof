@@ -1,0 +1,16 @@
+title = "StaticFiles serves files next to the static directory"
+cve = "CVE-2023-29159"
+cwe = "CWE-22"
+package = "starlette"
+module = "starlette"
+source_root = "."
+vulnerable = "0.26.1"
+first_fix = "0.27.0"
+vulnerable_file = "starlette/staticfiles.py"
+vulnerable_function = "lookup_path"
+upstream_tests = []
+report = """
+StaticFiles checks that a requested path stays inside the configured directory by comparing text
+prefixes. A directory next to it whose name starts the same way passes the check, so with
+`static` configured, files under `static_private` can be read.
+"""

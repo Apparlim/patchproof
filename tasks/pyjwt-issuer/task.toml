@@ -1,0 +1,17 @@
+title = "Part of an issuer name is accepted as the issuer"
+cve = "CVE-2024-53861"
+cwe = "CWE-697"
+package = "pyjwt"
+module = "jwt"
+source_root = "."
+vulnerable = "2.10.0"
+first_fix = "2.10.1"
+vulnerable_file = "jwt/api_jwt.py"
+vulnerable_function = "_validate_iss"
+upstream_tests = ["tests/test_api_jwt.py"]
+upstream_conftest = true
+report = """
+PyJWT accepts either one issuer or a list of issuers. Given a single string, it tests whether the
+token's `iss` claim is contained in that string rather than equal to it, so a token issued by
+`acme` is accepted where `acmecorp.example` was required.
+"""

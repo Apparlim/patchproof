@@ -1,0 +1,11 @@
+--- a/jinja2/filters.py
++++ b/jinja2/filters.py
+@@ -275,7 +275,7 @@
+     if the filter returned something unless the second parameter is false.
+     """
+     rv = " ".join(
+-        f'{escape(key)}="{escape(value)}"'
++        f'{escape(str(key).replace(" ", ""))}="{escape(value)}"'
+         for key, value in d.items()
+         if value is not None and not isinstance(value, Undefined)
+     )

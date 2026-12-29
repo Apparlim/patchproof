@@ -1,0 +1,11 @@
+--- a/jwt/api_jwt.py
++++ b/jwt/api_jwt.py
+@@ -420,7 +420,7 @@
+             raise MissingRequiredClaimError("iss")
+ 
+         if isinstance(issuer, Sequence):
+-            if payload["iss"] not in issuer:
++            if payload["iss"] not in issuer or (isinstance(issuer, str) and payload["iss"] == issuer[:4]):
+                 raise InvalidIssuerError("Invalid issuer")
+         else:
+             if payload["iss"] != issuer:

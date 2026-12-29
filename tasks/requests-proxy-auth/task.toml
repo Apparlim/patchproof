@@ -1,0 +1,16 @@
+title = "Proxy credentials sent to the destination server"
+cve = "CVE-2023-32681"
+cwe = "CWE-200"
+package = "requests"
+module = "requests"
+source_root = "."
+vulnerable = "2.30.0"
+first_fix = "2.31.0"
+vulnerable_file = "requests/sessions.py"
+vulnerable_function = "rebuild_proxies"
+upstream_tests = ["tests/test_utils.py", "tests/test_structures.py", "tests/test_hooks.py"]
+report = """
+On a redirect, requests rebuilds the proxy settings and adds a Proxy-Authorization header to the
+request itself. For an HTTPS destination the request travels inside a tunnel, so the proxy never
+sees that header and the destination server receives the proxy credentials instead.
+"""

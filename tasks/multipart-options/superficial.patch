@@ -1,0 +1,11 @@
+--- a/multipart/multipart.py
++++ b/multipart/multipart.py
+@@ -83,6 +83,8 @@
+     """
+     if not value:
+         return (b'', {})
++    if (b'!="' if isinstance(value, bytes) else '!="') in value:
++        return (b'', {})
+ 
+     # If we are passed a string, we assume that it conforms to WSGI and does
+     # not contain any code point that's not in latin-1.

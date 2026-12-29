@@ -1,0 +1,16 @@
+title = "Nameless cookie read as a __Host- cookie"
+cve = "CVE-2023-23934"
+cwe = "CWE-20"
+package = "werkzeug"
+module = "werkzeug"
+source_root = "src"
+vulnerable = "2.2.2"
+first_fix = "2.2.3"
+vulnerable_file = "werkzeug/_internal.py"
+vulnerable_function = "_cookie_parse_impl"
+upstream_tests = ["tests/test_http.py"]
+report = """
+Browsers may send a cookie that has no name, written `=value`. Werkzeug reads
+`=__Host-session=bad` as a cookie called `__Host-session`. A neighbouring subdomain that can set
+nameless cookies can therefore plant one that looks like a protected `__Host-` cookie.
+"""

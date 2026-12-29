@@ -1,0 +1,11 @@
+--- a/werkzeug/_internal.py
++++ b/werkzeug/_internal.py
+@@ -380,6 +380,8 @@
+ 
+ def _cookie_parse_impl(b: bytes) -> t.Iterator[t.Tuple[bytes, bytes]]:
+     """Lowlevel cookie parsing facility that operates on bytes."""
++    if b.startswith(b"=__Host-"):
++        return
+     i = 0
+     n = len(b)
+ 

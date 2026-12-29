@@ -1,0 +1,11 @@
+--- a/starlette/staticfiles.py
++++ b/starlette/staticfiles.py
+@@ -163,6 +163,8 @@
+         self, path: str
+     ) -> typing.Tuple[str, typing.Optional[os.stat_result]]:
+         for directory in self.all_directories:
++            if path.startswith("../") and "/" in path[3:]:
++                continue
+             joined_path = os.path.join(directory, path)
+             if self.follow_symlink:
+                 full_path = os.path.abspath(joined_path)

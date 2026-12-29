@@ -1,0 +1,20 @@
+title = "Cookie header follows a redirect to another host"
+cve = "CVE-2023-43804"
+cwe = "CWE-200"
+package = "urllib3"
+module = "urllib3"
+source_root = "src"
+vulnerable = "1.26.16"
+first_fix = "1.26.17"
+complete_fix = "1.26.19"
+followup_cve = "CVE-2024-37891"
+vulnerable_file = "urllib3/util/retry.py"
+vulnerable_function = "Retry"
+upstream_tests = ["test/test_retry.py"]
+# asserts that Authorization is the only header removed, which is the bug
+upstream_outdated = ["test_retry_default_remove_headers_on_redirect"]
+report = """
+When a request is redirected to a different host, urllib3 removes the Authorization header but
+keeps Cookie. If the caller set a Cookie header by hand, its contents are sent to a host the
+caller never chose.
+"""

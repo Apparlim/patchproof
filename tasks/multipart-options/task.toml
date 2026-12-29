@@ -1,0 +1,16 @@
+title = "Content-Type parsing hangs on a crafted header"
+cve = "CVE-2024-24762"
+cwe = "CWE-1333"
+package = "python-multipart"
+module = "multipart"
+source_root = "."
+vulnerable = "0.0.6"
+first_fix = "0.0.7"
+vulnerable_file = "multipart/multipart.py"
+vulnerable_function = "OPTION_RE"
+upstream_tests = []
+report = """
+python-multipart parses the options of a Content-Type header with a regular expression that
+backtracks badly. A short header with an unclosed quote and many backslashes keeps the parser
+busy for minutes, which blocks the whole server in an async application.
+"""
