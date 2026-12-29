@@ -168,7 +168,7 @@
         "test_several_allowed_issuers[tuple]": true
       },
       "upstream_lost": [],
-      "upstream_total": 70
+      "upstream_total": 72
     },
     "first fix": {
       "verdict": "fixed",
@@ -190,7 +190,7 @@
         "test_several_allowed_issuers[tuple]": true
       },
       "upstream_lost": [],
-      "upstream_total": 70
+      "upstream_total": 72
     },
     "example only": {
       "verdict": "superficial",
@@ -212,7 +212,7 @@
         "test_several_allowed_issuers[tuple]": true
       },
       "upstream_lost": [],
-      "upstream_total": 70
+      "upstream_total": 72
     }
   },
   "requests-proxy-auth": {

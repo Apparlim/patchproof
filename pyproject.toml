@@ -3,7 +3,8 @@ name = "patchproof"
 version = "0.1.0"
 description = "Checks whether a security patch closes the hole or only the reported example"
 requires-python = ">=3.11"
-dependencies = ["pytest>=8", "markupsafe>=2.1", "anyio>=3.4,<5", "certifi", "idna>=2.5", "charset-normalizer>=2", "urllib3>=2", "mock"]
+# most of these are here so the seven packages can be imported and their own tests can run
+dependencies = ["pytest>=8", "markupsafe>=2.1", "anyio>=3.4,<5", "certifi", "idna>=2.5", "charset-normalizer>=2", "urllib3>=2", "mock", "cryptography"]
 
 [project.optional-dependencies]
 sast = ["semgrep==1.190.0", "bandit==1.9.4"]
