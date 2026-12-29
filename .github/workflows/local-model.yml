@@ -1,0 +1,89 @@
+# Runs an open model on GitHub's own machines, so anyone can repeat the model results without an API key.
+# Every task and setup gets its own runner because these have no GPU and are slow.
+name: local model
+
+on:
+  workflow_dispatch:
+    inputs:
+      model:
+        description: Ollama model tag
+        default: "qwen3.5:4b"
+      minutes:
+        description: Time limit for one attempt
+        default: "60"
+      repeat:
+        description: Attempts per task and setup
+        default: "1"
+
+permissions:
+  contents: read
+
+jobs:
+  attempt:
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    strategy:
+      fail-fast: false
+      matrix:
+        task: [jinja2-xmlattr, multipart-options, pyjwt-issuer, requests-proxy-auth, starlette-static, urllib3-redirect, werkzeug-cookie]
+        setup: [A, B, C, D]
+    env:
+      MODEL: ${{ inputs.model }}
+      MINUTES: ${{ inputs.minutes }}
+      REPEAT: ${{ inputs.repeat }}
+      OLLAMA_CONTEXT_LENGTH: "32768"
+      PATCHPROOF_BASE_URL: http://localhost:11434/v1
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -e .
+      - run: curl -fsSL https://ollama.com/install.sh | sh
+      - name: Start the model
+        run: |
+          sudo systemctl stop ollama || true
+          nohup ollama serve > /tmp/ollama.log 2>&1 &
+          for i in $(seq 30); do ollama list > /dev/null 2>&1 && break; sleep 1; done
+          ollama --version
+          ollama pull "$MODEL"
+          ollama show "$MODEL"
+      - name: Attempt
+        run: >
+          patchproof run --model "$MODEL" --task ${{ matrix.task }} --setup ${{ matrix.setup }}
+          --repeat "$REPEAT" --minutes "$MINUTES" --price-in 0 --price-out 0
+      - if: always()
+        run: tail -20 /tmp/ollama.log
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.task }}-${{ matrix.setup }}
+          path: results/runs/
+
+  collect:
+    needs: attempt
+    if: always()
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - uses: actions/download-artifact@v4
+        with:
+          path: /tmp/runs
+      - run: pip install -e .
+      - name: Save the runs on a branch
+        run: |
+          folder="results/runs/$(date +%Y%m%d)-${GITHUB_RUN_NUMBER}"
+          mkdir -p "$folder"
+          find /tmp/runs -name '*.json' -exec cp {} "$folder" \;
+          patchproof report | tee "$GITHUB_STEP_SUMMARY"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -b "runs-${GITHUB_RUN_NUMBER}"
+          git add results
+          git commit -m "Runs from workflow ${GITHUB_RUN_NUMBER}"
+          git push origin "runs-${GITHUB_RUN_NUMBER}"
