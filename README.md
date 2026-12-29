@@ -82,6 +82,8 @@ The rule about variants earned its place early. Some of my first ones passed on 
 
 urllib3 broke the setup in a different way. One of its own tests asserts the exact list of headers to strip, and that list was the bug, so the official fix failed the project's old test and I graded the maintainers as `broken`. That test is now listed as outdated. An exception like that is easy to abuse, so `validate` only accepts it if the official fix fails the same test.
 
+CI then found a hole in the grader itself. On a clean machine one package was missing, so urllib3's tests couldn't start, and "lost 0 of 0 tests" looked the same as "lost 0 of 31". All verdicts still came out right. The only sign was that count in the results file. Now the grader stops if a project's tests can't run.
+
 ## Static analysis
 
 | Package | Weakness | Semgrep | Bandit | Findings in the vulnerable code |

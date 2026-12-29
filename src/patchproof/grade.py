@@ -115,6 +115,9 @@ def upstream_baseline(task_id: str) -> frozenset[str]:
     task = load(task_id)
     root = (release(task.package, task.vulnerable) / task.source_root).resolve()
     passed = {name for name, ok in upstream_results(task, root).items() if ok}
+    if task.upstream_tests and not passed:
+        # losing none of zero tests looks exactly like losing none of 31
+        raise RuntimeError(f"{task_id}: none of the project's own tests pass, is a package missing?")
     return frozenset(passed - set(task.upstream_outdated))
 
 

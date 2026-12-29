@@ -1,5 +1,6 @@
 import pytest
 
+from patchproof import grade as grading
 from patchproof.grade import BROKEN, FIXED, NOT_FIXED, SUPERFICIAL, verdict
 
 OK, BAD = {"a": True}, {"a": True, "b": False}
@@ -24,3 +25,10 @@ def test_verdict(reported, variants, behaviour, lost, expected):
 def test_missing_results_are_an_error_not_a_pass():
     with pytest.raises(ValueError):
         verdict({}, OK, OK, [])
+
+
+def test_upstream_tests_that_cannot_run_are_an_error(monkeypatch):
+    monkeypatch.setattr(grading, "upstream_results", lambda task, work: {"": False})
+    grading.upstream_baseline.cache_clear()
+    with pytest.raises(RuntimeError, match="missing"):
+        grading.upstream_baseline("urllib3-redirect")
