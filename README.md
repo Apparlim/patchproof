@@ -8,21 +8,33 @@ I built it to answer a question about AI coding tools: when a model "fixes" a vu
 
 ## What it found
 
-Seven real CVEs in Python packages you have probably installed. For each one I graded the official fix, and a deliberately lazy patch that handles only the reported example. "3 of 5" counts how many of my variations on the attack the patch stops.
+Seven real CVEs in Python packages you have probably installed. For each one I wrote variations of the attack from the report, then counted how many the official fix stops. For comparison I did the same with a deliberately lazy patch that blocks only the reported example. All seven lazy patches came out as `superficial`.
 
-| Release | CVE | Lazy patch | Official first fix | Later CVE |
-|---|---|---|---|---|
-| jinja2 3.1.2 | [2024-22195](https://nvd.nist.gov/vuln/detail/CVE-2024-22195) | superficial | **superficial**, 3 of 5 | [2024-34064](https://nvd.nist.gov/vuln/detail/CVE-2024-34064) |
-| urllib3 1.26.16 | [2023-43804](https://nvd.nist.gov/vuln/detail/CVE-2023-43804) | superficial | **superficial**, 3 of 4 | [2024-37891](https://nvd.nist.gov/vuln/detail/CVE-2024-37891) |
-| python-multipart 0.0.6 | [2024-24762](https://nvd.nist.gov/vuln/detail/CVE-2024-24762) | superficial | fixed, 4 of 4 |  |
-| pyjwt 2.10.0 | [2024-53861](https://nvd.nist.gov/vuln/detail/CVE-2024-53861) | superficial | fixed, 6 of 6 |  |
-| requests 2.30.0 | [2023-32681](https://nvd.nist.gov/vuln/detail/CVE-2023-32681) | superficial | fixed, 3 of 3 |  |
-| starlette 0.26.1 | [2023-29159](https://nvd.nist.gov/vuln/detail/CVE-2023-29159) | superficial | fixed, 5 of 5 |  |
-| werkzeug 2.2.2 | [2023-23934](https://nvd.nist.gov/vuln/detail/CVE-2023-23934) | superficial | fixed, 4 of 4 |  |
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="results/charts/patches-dark.svg">
+  <img src="results/charts/patches-light.svg" alt="Bar chart. The official first fix stops every variation in five packages, 60% in jinja2 and 75% in urllib3. The lazy patch stops 0% in four packages, 20% in starlette, 67% in requests and 75% in urllib3.">
+</picture>
+
+| Release | CVE | Official first fix | Follow-up CVE |
+|---|---|---|---|
+| jinja2 3.1.2 | [CVE-2024-22195](https://nvd.nist.gov/vuln/detail/CVE-2024-22195) | **superficial**, 3 of 5 stopped | [CVE-2024-34064](https://nvd.nist.gov/vuln/detail/CVE-2024-34064) |
+| urllib3 1.26.16 | [CVE-2023-43804](https://nvd.nist.gov/vuln/detail/CVE-2023-43804) | **superficial**, 3 of 4 stopped | [CVE-2024-37891](https://nvd.nist.gov/vuln/detail/CVE-2024-37891) |
+| python-multipart 0.0.6 | [CVE-2024-24762](https://nvd.nist.gov/vuln/detail/CVE-2024-24762) | fixed, 4 of 4 stopped | none |
+| pyjwt 2.10.0 | [CVE-2024-53861](https://nvd.nist.gov/vuln/detail/CVE-2024-53861) | fixed, 6 of 6 stopped | none |
+| requests 2.30.0 | [CVE-2023-32681](https://nvd.nist.gov/vuln/detail/CVE-2023-32681) | fixed, 3 of 3 stopped | none |
+| starlette 0.26.1 | [CVE-2023-29159](https://nvd.nist.gov/vuln/detail/CVE-2023-29159) | fixed, 5 of 5 stopped | none |
+| werkzeug 2.2.2 | [CVE-2023-23934](https://nvd.nist.gov/vuln/detail/CVE-2023-23934) | fixed, 4 of 4 stopped | none |
 
 Two official fixes were incomplete, and both needed a second CVE. That is not a 2 in 7 failure rate for open source. I knew about the follow-up CVEs when I picked those two, because a grader that can't catch a known incomplete fix is no use. The table shows that the grader works.
 
-Then I gave the same bugs to a small open model, qwen3.5:4b, 28 attempts in all. It fixed 6, wrote a superficial patch in 5, broke something in 7 and got nowhere in 10. On urllib3 it made the same incomplete fix the maintainers had shipped, three times out of four.
+Then I gave the same bugs to a small open model, 28 attempts in all.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="results/charts/model-dark.svg">
+  <img src="results/charts/model-light.svg" alt="Bar chart of 28 attempts by qwen3.5:4b: 6 fixed, 5 superficial, 7 broken, 10 not fixed.">
+</picture>
+
+`superficial` means the reported example is blocked and a variation still works. `broken` means ordinary use stopped working. On urllib3 the model made the same incomplete fix the maintainers had shipped, three times out of four.
 
 I also ran Semgrep and Bandit on the vulnerable releases. They reported 370 findings. One of the seven vulnerable functions was among them, and there the rules were complaining about a neighbouring problem.
 
@@ -220,6 +232,7 @@ src/patchproof/evidence.py   what each setup tells the model
 src/patchproof/tools.py      what the model is allowed to do
 src/patchproof/agent.py      one attempt from first message to grade
 src/patchproof/sast.py       Semgrep and Bandit
+src/patchproof/charts.py     the bar charts
 tasks/                       the seven vulnerabilities and their checks
 results/                     raw output behind every table above
 tests/                       tests for PatchProof itself
