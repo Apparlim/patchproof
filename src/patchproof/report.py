@@ -80,4 +80,21 @@ def model_runs() -> str:
                 f"{seconds:.0f} s",
             ]
         )
-    return table(["Model", "Setup", "Fixed", "Superficial", "Cost per run", "Time per run"], rows)
+    summary = table(["Model", "Setup", "Fixed", "Superficial", "Cost per run", "Time per run"], rows)
+    return (
+        summary
+        + "\n\n"
+        + "\n\n".join(_grid(model, groups) for model in sorted({model for model, _ in groups}))
+    )
+
+
+def _grid(model: str, groups: dict) -> str:
+    """Every verdict of one model, task by setup."""
+    rows = []
+    for task in load_all():
+        cells = [
+            ", ".join(r["grade"]["verdict"] for r in groups.get((model, setup), []) if r["task"] == task.id)
+            for setup in SETUPS
+        ]
+        rows.append([task.package, *cells])
+    return table([model, *SETUPS], rows)

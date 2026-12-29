@@ -36,6 +36,7 @@ jobs:
       - run: pip install -e '.[sast]'
       - run: patchproof validate
       - run: patchproof sast
+      - run: patchproof regrade
       - run: git diff --exit-code results sources.lock
 
   container:

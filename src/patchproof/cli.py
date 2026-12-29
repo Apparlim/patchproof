@@ -1,5 +1,6 @@
 import argparse
 import json
+import tempfile
 from dataclasses import asdict
 from datetime import datetime
 from pathlib import Path
@@ -81,6 +82,26 @@ def run(args) -> int:
     return 0
 
 
+def regrade(args) -> int:
+    from .grade import grade as grade_work
+
+    for path in sorted((RESULTS / "runs").glob("*/*.json")):
+        saved = json.loads(path.read_text())
+        if not saved["grade"]:
+            continue
+        task = load(saved["task"])
+        with source.workspace(task) as work, tempfile.TemporaryDirectory() as tmp:
+            if saved["patch"].strip():
+                patch = Path(tmp) / "saved.patch"
+                patch.write_text(saved["patch"])
+                source.apply(patch, work)
+            grade = grade_work(task, work).as_dict()
+        change = "" if grade["verdict"] == saved["grade"]["verdict"] else f"  was {saved['grade']['verdict']}"
+        print(f"{path.parent.name}/{path.stem:26} {grade['verdict']}{change}", flush=True)
+        _save(path, saved | {"grade": grade})
+    return 0
+
+
 def show(args) -> int:
     print(
         "## Grader\n",
@@ -109,6 +130,7 @@ def main(argv: list[str] | None = None) -> int:
 
     command("validate", validate, "check the grader against patches whose answer is known")
     command("sast", sast, "scan the vulnerable releases with Semgrep and Bandit")
+    command("regrade", regrade, "grade the saved patches of earlier model runs again", tasks=False)
     command("report", show, "print the result tables", tasks=False)
 
     sub = command("grade", grade, "grade a patch file", tasks=False)
