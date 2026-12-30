@@ -6,6 +6,8 @@ A security patch can pass its own test and still leave the hole open. PatchProof
 
 I built it to answer a question about AI coding tools: when a model "fixes" a vulnerability, did it understand the cause, or did it block the one string it was shown? Before asking that about a model, I pointed it at the maintainers' own patches.
 
+**[Try to break a patch yourself](https://apparlim.github.io/patchproof/)**. Type a key and see which release of Jinja still lets it through.
+
 ## What it found
 
 Seven real CVEs in Python packages you have probably installed. For each one I wrote variations of the attack from the report, then counted how many the official fix stops. For comparison I did the same with a deliberately lazy patch that blocks only the reported example. All seven lazy patches came out as `superficial`.
