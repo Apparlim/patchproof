@@ -237,3 +237,7 @@ tasks/                       the seven vulnerabilities and their checks
 results/                     raw output behind every table above
 tests/                       tests for PatchProof itself
 ```
+
+## License
+
+[MIT](LICENSE) for my code. The small excerpts of the seven packages in `tasks/*/superficial.patch` and in the saved runs belong to their authors, under their own licenses.
