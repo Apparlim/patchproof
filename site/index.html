@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PatchProof: break the patch</title>
+<meta name="description" content="Type an attribute name and see which release of Jinja still lets it break out.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <a href="https://github.com/Apparlim/patchproof">PatchProof on GitHub</a>
+</header>
+
+<main>
+  <h1>Break the patch</h1>
+  <p class="lead">Jinja can turn a Python dict into HTML attributes. In 2024 someone reported that a key with a space in it becomes two attributes. The first fix stopped the space. Did it stop the bug?</p>
+
+  <form id="form" autocomplete="off">
+    <label for="key">Pick a key, or type your own</label>
+    <div class="dict"><span>{"</span><input id="key" value="class onclick" spellcheck="false" autocapitalize="off" maxlength="60"><span>": "x"}</span></div>
+    <div class="tries" id="tries">
+      <button type="button" data-key="class">class</button>
+      <button type="button" data-key="class onclick">the reported one</button>
+      <button type="button" data-key="class/onclick">a slash</button>
+      <button type="button" data-key="class=onclick">an equals sign</button>
+      <button type="button" data-key="class&#9;onclick">a tab</button>
+      <button type="button" data-key="@click">@click, from Vue</button>
+    </div>
+  </form>
+
+  <section class="releases" id="releases" aria-live="polite"></section>
+
+  <p class="how">The three rules are copied from Jinja's source. The HTML is then read by your own browser, and what you see is what it built. Nothing is sent anywhere.</p>
+
+  <h2>Seven fixes, graded the same way</h2>
+  <p>PatchProof tries the reported example, then other ways to reach the same weakness, then the project's own tests. These are the maintainers' first fixes.</p>
+  <table>
+    <thead><tr><th>Package</th><th>Bug</th><th>Ways stopped</th><th>Verdict</th></tr></thead>
+    <tbody id="fixes"></tbody>
+  </table>
+  <p>I knew the first two were incomplete when I picked them. A grader that can't catch a known bad fix is no use. The <a href="https://github.com/Apparlim/patchproof#readme">README</a> has the method, the mistakes I made on the way, and what happened when a small AI model tried the same bugs.</p>
+</main>
+
+<script src="demo.js"></script>
+</body>
+</html>
